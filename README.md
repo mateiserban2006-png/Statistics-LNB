@@ -1,2 +1,2 @@
-# Statistics-FRB
+# Statistics-LNB
 Python Project Cisco Academy
