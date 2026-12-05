@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LNBM – statistici</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#EEF1F4;--surface:#fff;--ink:#14202B;--muted:#5B6B7A;--line:#D5DCE3;--blue:#1F4E8C;--orange:#F26B1D;--win:#1E7A4D;--note:#FFF3D6;--note-ink:#5A4300}
+@media (prefers-color-scheme:dark){:root{--bg:#0E151C;--surface:#16212B;--ink:#E8EEF3;--muted:#93A3B2;--line:#26343F;--orange:#FF8A4C;--win:#5CCB92;--note:#3A2F0E;--note-ink:#F5DE9B}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif}
+header{background:#1F4E8C;color:#fff;padding:32px 20px 24px;border-bottom:5px solid var(--orange)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font:700 clamp(2rem,6vw,3.4rem)/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 8px;letter-spacing:.01em}
+header p{margin:0;opacity:.85}
+main{padding:24px 20px 56px}
+h2{font:600 1.7rem/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:36px 0 12px}
+.note{background:var(--note);color:var(--note-ink);padding:12px 14px;border-radius:6px;margin-bottom:8px}
+.note code{font-size:.9em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+input{flex:1 1 200px}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right}
+th button{all:unset;cursor:pointer;font-weight:600;color:var(--muted)}
+th[aria-sort="ascending"] button::after{content:" ▲";font-size:.7em}
+th[aria-sort="descending"] button::after{content:" ▼";font-size:.7em}
+th[aria-sort="ascending"] button,th[aria-sort="descending"] button{color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+td.rank{color:var(--muted);width:1%}
+td.pos{color:var(--win);font-weight:600}
+ol.chart{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.chart li{display:grid;grid-template-columns:minmax(120px,200px) 1fr 3.2rem;gap:12px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line)}
+.chart li:last-child{border-bottom:0}
+.chart .who{display:flex;flex-direction:column;line-height:1.2;font-weight:500}
+.chart small{color:var(--muted);font-weight:400}
+.chart .bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.chart .bar i{display:block;height:100%;background:var(--orange);border-radius:6px}
+.chart b{text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:16px;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;color:var(--ink);background:none;border:0;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+@media (max-width:560px){.chart li{grid-template-columns:1fr 3rem}.chart .bar{grid-column:1/-1;order:3}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Liga Națională de Baschet Masculin</h1>
+  <p id="meta">Se încarcă datele…</p>
+</div></header>
+<main><div class="wrap">
+  <div id="banner"></div>
+
+  <h2>Clasament echipe</h2>
+  <div class="scroll" id="teams"></div>
+
+  <h2>Topul jucătorilor (medii pe meci)</h2>
+  <div class="tools">
+    <label for="metric" style="position:absolute;left:-9999px">Statistica</label>
+    <select id="metric"></select>
+    <label for="teamFilter" style="position:absolute;left:-9999px">Echipa</label>
+    <select id="teamFilter"><option value="">Toate echipele</option></select>
+  </div>
+  <ol class="chart" id="chart"></ol>
+
+  <h2>Jucători</h2>
+  <div class="tools">
+    <label for="q" style="position:absolute;left:-9999px">Caută jucător</label>
+    <input id="q" type="search" placeholder="Caută după nume">
+    <div class="seg" role="group" aria-label="Tipul tabelului">
+      <button type="button" data-v="gen" aria-pressed="true">General</button>
+      <button type="button" data-v="shoot" aria-pressed="false">Aruncări</button>
+    </div>
+  </div>
+  <div class="scroll" id="players"></div>
+</div></main>
+
+<script>
+// Date de test, în formatul scris de scraper (vezi README). Se folosesc doar dacă nu există data.json.
+const DEMO = (() => {
+  const L = 'ABCDEFGH'.split('');
+  const teams = L.map((l, i) => { const p = 14, w = 14 - i * 2 + (i % 2); return { name: 'Echipa ' + l, played: p, wins: w, losses: p - w, win_pct: +(w / p * 100).toFixed(1), points: p + w }; });
+  const players = teams.flatMap((t, i) => [1, 2, 3].map(j => {
+    const att = +(2 + ((i + j) % 4) + j * 1.5).toFixed(1), made = +(att * (0.28 + ((i * j) % 4) * 0.04)).toFixed(1);
+    const fta = +(2 + j + (i % 3)).toFixed(1), ftm = +(fta * (0.6 + ((i + j) % 4) * 0.08)).toFixed(1);
+    return {
+      name: `Jucător ${L[i]}${j}`, team: t.name, games: 12 + ((i + j) % 3),
+      pts: +(22 - i * 1.3 - j * 4.1 + ((i * j) % 3)).toFixed(1), reb: +(3 + ((i * j) % 5) + j).toFixed(1), ast: +(1 + ((i + j) % 4)).toFixed(1),
+      stl: +(0.4 + ((i + j) % 3) * 0.4).toFixed(1), blk: +(0.1 + ((i * j) % 3) * 0.3).toFixed(1),
+      three_made: made, three_att: att, three_pct: +(made / att * 100).toFixed(1),
+      ft_made: ftm, ft_att: fta, ft_pct: +(ftm / fta * 100).toFixed(1)
+    };
+  }));
+  return { scraped_at: null, teams, players };
+})();
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => (v === null || v === undefined || v === '' || !Number.isFinite(+v)) ? null : +v;
+const f1 = v => v === null ? '–' : v.toFixed(1);
+const pc = v => v === null ? '–' : v.toFixed(1) + '%';
+const int = v => v === null ? '–' : v;
+
+async function load() {
+  for (const url of ['../data/data.json', 'data.json']) {
+    try { const r = await fetch(url); if (r.ok) return { data: await r.json(), demo: false }; } catch (e) { /* încearcă următoarea cale */ }
+  }
+  return { data: DEMO, demo: true };
+}
+
+// Tabel generic, sortabil prin click pe antet
+function table(host, cols, rows, st) {
+  const sorted = [...rows].sort((a, b) => {
+    const x = a[st.key], y = b[st.key];
+    if (x === null || x === undefined) return 1;
+    if (y === null || y === undefined) return -1;
+    const c = (typeof x === 'number' && typeof y === 'number') ? x - y : String(x).localeCompare(String(y), 'ro');
+    return st.dir * c;
+  });
+  host.innerHTML = '<table><thead><tr>' + cols.map(c =>
+    `<th scope="col" class="${c.num ? 'n' : ''}" aria-sort="${st.key === c.key ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-k="${c.key}">${esc(c.label)}</button></th>`).join('')
+    + '</tr></thead><tbody>' + (sorted.length ? sorted.map((r, i) => '<tr>' + cols.map(c =>
+      `<td class="${c.num ? 'n' : ''} ${c.cls || ''}">${c.key === '#' ? i + 1 : c.fmt ? c.fmt(r[c.key]) : esc(r[c.key] ?? '–')}</td>`).join('') + '</tr>').join('')
+      : `<tr><td colspan="${cols.length}" class="empty">Nu există rezultate.</td></tr>`) + '</tbody></table>';
+  host.querySelectorAll('th button').forEach(b => b.onclick = () => {
+    const k = b.dataset.k, col = cols.find(c => c.key === k);
+    st.dir = st.key === k ? -st.dir : (col.num ? -1 : 1);
+    st.key = k;
+    table(host, cols, rows, st);
+    host.querySelector(`th button[data-k="${k}"]`).focus();
+  });
+}
+
+const METRICS = [
+  { key: 'pts', label: 'Puncte' }, { key: 'reb', label: 'Recuperări' }, { key: 'ast', label: 'Pase decisive' },
+  { key: 'stl', label: 'Mingi furate' }, { key: 'blk', label: 'Contre' }, { key: 'three_made', label: 'Aruncări de 3 puncte reușite' }
+];
+
+function bars(players, key) {
+  const top = players.filter(p => p[key] !== null).sort((a, b) => b[key] - a[key]).slice(0, 8);
+  const max = top.length ? top[0][key] || 1 : 1;
+  $('#chart').innerHTML = top.length ? top.map(p =>
+    `<li><span class="who">${esc(p.name)}<small>${esc(p.team)}</small></span><span class="bar"><i style="width:${p[key] / max * 100}%"></i></span><b>${p[key].toFixed(1)}</b></li>`).join('')
+    : '<li class="empty">Niciun jucător pentru filtrul ales.</li>';
+}
+
+(async () => {
+  const { data, demo } = await load();
+
+  // Normalizare: scraperul poate trimite numere ca text
+  const teams = (data.teams || []).map(t => {
+    const w = num(t.wins), l = num(t.losses);
+    const calc = (w !== null && l !== null && w + l > 0) ? w / (w + l) * 100 : null;
+    return { id: t.id != null ? String(t.id) : null, name: t.name, played: num(t.played), wins: w, losses: l, win_pct: num(t.win_pct) ?? calc, points: num(t.points) };
+  });
+  const FIELDS = ['games', 'pts', 'reb', 'ast', 'stl', 'blk', 'three_made', 'three_att', 'three_pct', 'ft_made', 'ft_att', 'ft_pct'];
+  const players = (data.players || []).map(p => {
+    const o = { id: p.id != null ? String(p.id) : null, name: p.name, team: p.team, team_id: p.team_id != null ? String(p.team_id) : null };
+    FIELDS.forEach(k => o[k] = num(p[k]));
+    if (o.three_pct === null && o.three_att > 0 && o.three_made !== null) o.three_pct = o.three_made / o.three_att * 100;
+    if (o.ft_pct === null && o.ft_att > 0 && o.ft_made !== null) o.ft_pct = o.ft_made / o.ft_att * 100;
+    return o;
+  });
+
+  // Antet + banner
+  const d = data.scraped_at ? new Date(data.scraped_at) : null;
+  $('#meta').textContent = demo ? 'Date de test'
+    : 'Actualizat: ' + (d && !isNaN(d) ? d.toLocaleString('ro-RO', { dateStyle: 'long', timeStyle: 'short' }) : (data.scraped_at || 'necunoscut'));
+  if (demo) $('#banner').innerHTML = '<div class="note" role="status"><strong>Nu am găsit data.json, deci vezi date de test.</strong> Rulează scraperul, apoi pornește un server local din rădăcina proiectului cu <code>python -m http.server</code> și deschide <code>http://localhost:8000/web/</code>. Dacă deschizi fișierul direct din folder, browserul blochează citirea datelor.</div>';
+
+  // Clasament
+  const tCols = [
+    { key: '#', label: '#', cls: 'rank' }, { key: 'name', label: 'Echipa' },
+    { key: 'played', label: 'Meciuri', num: 1, fmt: int }, { key: 'wins', label: 'Victorii', num: 1, fmt: int, cls: 'pos' },
+    { key: 'losses', label: 'Înfrângeri', num: 1, fmt: int }, { key: 'win_pct', label: '% victorii', num: 1, fmt: v => v === null ? '–' : v.toFixed(0) + '%' },
+    { key: 'points', label: 'Puncte', num: 1, fmt: int }
+  ];
+  table($('#teams'), tCols, teams, { key: 'points', dir: -1 });
+
+  // Filtre
+  // Legăm jucătorii de echipe după ID; numele diferă între surse („Dinamo” vs „CS Dinamo”)
+  const key = x => x.team_id ?? x.team;
+  const opts = new Map();
+  teams.forEach(t => opts.set(t.id ?? t.name, t.name));
+  players.forEach(p => { const k = key(p); if (k && !opts.has(k)) opts.set(k, p.team); });
+  const options = [...opts].sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'ro'));
+  $('#teamFilter').insertAdjacentHTML('beforeend', options.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join(''));
+  $('#metric').innerHTML = METRICS.map(m => `<option value="${m.key}">${esc(m.label)}</option>`).join('');
+
+  // Tabelul de jucători are două vederi: general și aruncări
+  const base = [{ key: 'name', label: 'Jucător' }, { key: 'team', label: 'Echipa' }, { key: 'games', label: 'Meciuri', num: 1, fmt: int }];
+  const VIEWS = {
+    gen: { sort: 'pts', cols: [...base,
+      { key: 'pts', label: 'Puncte', num: 1, fmt: f1 }, { key: 'reb', label: 'Recuperări', num: 1, fmt: f1 }, { key: 'ast', label: 'Pase dec.', num: 1, fmt: f1 },
+      { key: 'stl', label: 'Mingi furate', num: 1, fmt: f1 }, { key: 'blk', label: 'Contre', num: 1, fmt: f1 }] },
+    shoot: { sort: 'three_made', cols: [...base,
+      { key: 'three_made', label: '3p reușite', num: 1, fmt: f1 }, { key: 'three_att', label: '3p încercate', num: 1, fmt: f1 }, { key: 'three_pct', label: '3p %', num: 1, fmt: pc },
+      { key: 'ft_made', label: 'Libere reușite', num: 1, fmt: f1 }, { key: 'ft_att', label: 'Libere încercate', num: 1, fmt: f1 }, { key: 'ft_pct', label: 'Libere %', num: 1, fmt: pc }] }
+  };
+  let view = 'gen';
+  const pState = { key: 'pts', dir: -1 };
+
+  const render = () => {
+    const team = $('#teamFilter').value, q = $('#q').value.trim().toLowerCase();
+    const byTeam = players.filter(p => !team || key(p) === team);
+    bars(byTeam, $('#metric').value);
+    table($('#players'), VIEWS[view].cols, byTeam.filter(p => !q || String(p.name).toLowerCase().includes(q)), pState);
+  };
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+    view = b.dataset.v; pState.key = VIEWS[view].sort; pState.dir = -1;
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  });
+  $('#teamFilter').onchange = render;
+  $('#metric').onchange = render;
+  $('#q').oninput = render;
+  render();
+})();
+</script>
+</body>
+</html>
