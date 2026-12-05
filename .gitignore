@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Cache cu raspunsurile descarcate de la BasketHotel
+data/raw/
