@@ -46,3 +46,6 @@ PLAYER_FIELDS = [
     "three_made", "three_att", "three_pct",
     "ft_made", "ft_att", "ft_pct",
 ]
+
+# adresa serviciului de imagini, ceruta de widgeturi ca parametru
+IMAGE_SERVICE_URL = "https://widgets.baskethotel.com/image.php"
