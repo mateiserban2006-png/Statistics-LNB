@@ -224,3 +224,6 @@ __marimo__/
 
 # Cache cu raspunsurile descarcate de la BasketHotel
 data/raw/
+
+# test
+test_parser.py
