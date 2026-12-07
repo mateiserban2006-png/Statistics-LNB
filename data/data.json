@@ -1,0 +1,333 @@
+{
+    "scraped_at": "2026-12-07T20:17:59",
+    "teams": [
+        {
+            "id": "4658613",
+            "name": "CSO Voluntari",
+            "played": 9,
+            "wins": 8,
+            "losses": 1,
+            "win_pct": 88.9,
+            "points": 17
+        },
+        {
+            "id": "4760111",
+            "name": "CS Valcea 1924",
+            "played": 9,
+            "wins": 7,
+            "losses": 2,
+            "win_pct": 77.8,
+            "points": 16
+        },
+        {
+            "id": "4681001",
+            "name": "CSM Targu Mures",
+            "played": 8,
+            "wins": 7,
+            "losses": 1,
+            "win_pct": 87.5,
+            "points": 15
+        },
+        {
+            "id": "21842",
+            "name": "Dinamo Bucuresti",
+            "played": 8,
+            "wins": 6,
+            "losses": 2,
+            "win_pct": 75.0,
+            "points": 14
+        },
+        {
+            "id": "21850",
+            "name": "Rapid Bucuresti",
+            "played": 9,
+            "wins": 4,
+            "losses": 5,
+            "win_pct": 44.4,
+            "points": 13
+        },
+        {
+            "id": "21665",
+            "name": "CSM CSU Raiffeisen Oradea",
+            "played": 8,
+            "wins": 5,
+            "losses": 3,
+            "win_pct": 62.5,
+            "points": 13
+        },
+        {
+            "id": "21663",
+            "name": "CSU Sibiu",
+            "played": 9,
+            "wins": 4,
+            "losses": 5,
+            "win_pct": 44.4,
+            "points": 13
+        },
+        {
+            "id": "206953",
+            "name": "Steaua Bucuresti",
+            "played": 9,
+            "wins": 3,
+            "losses": 6,
+            "win_pct": 33.3,
+            "points": 12
+        },
+        {
+            "id": "4680977",
+            "name": "SCM Politehnica Timisoara",
+            "played": 9,
+            "wins": 3,
+            "losses": 6,
+            "win_pct": 33.3,
+            "points": 12
+        },
+        {
+            "id": "21677",
+            "name": "FC Arges Pitesti",
+            "played": 8,
+            "wins": 3,
+            "losses": 5,
+            "win_pct": 37.5,
+            "points": 11
+        },
+        {
+            "id": "21670",
+            "name": "SCMU Craiova",
+            "played": 7,
+            "wins": 4,
+            "losses": 3,
+            "win_pct": 57.1,
+            "points": 11
+        },
+        {
+            "id": "4627917",
+            "name": "CSM Petrolul BBA Ploiesti",
+            "played": 9,
+            "wins": 2,
+            "losses": 7,
+            "win_pct": 22.2,
+            "points": 11
+        },
+        {
+            "id": "4760110",
+            "name": "CSM Corona Brasov",
+            "played": 8,
+            "wins": 2,
+            "losses": 6,
+            "win_pct": 25.0,
+            "points": 10
+        },
+        {
+            "id": "4705489",
+            "name": "CSM Galati",
+            "played": 8,
+            "wins": 1,
+            "losses": 7,
+            "win_pct": 12.5,
+            "points": 9
+        }
+    ],
+    "players": [
+        {
+            "id": "6976279",
+            "name": "Michael Anthony Randolph Jr",
+            "team": "CSU Sibiu",
+            "team_id": "21663",
+            "games": 9,
+            "pts": 25.56,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7095144",
+            "name": "Fousseyni Traore",
+            "team": "CSU Sibiu",
+            "team_id": "21663",
+            "games": 9,
+            "pts": 21.44,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7103664",
+            "name": "Harrison Thomas Cleary",
+            "team": "CS Rapid Bucuresti",
+            "team_id": "21850",
+            "games": 7,
+            "pts": 20.43,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7095185",
+            "name": "Ronald Amon Polite III",
+            "team": "SCM Universitatea Craiova",
+            "team_id": "21670",
+            "games": 7,
+            "pts": 20.29,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7091565",
+            "name": "David Opowu Ejah",
+            "team": "CSM Targu Mures",
+            "team_id": "4681001",
+            "games": 8,
+            "pts": 19.88,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7091312",
+            "name": "Michael Okauru",
+            "team": "CSM Corona Brasov",
+            "team_id": "4760110",
+            "games": 7,
+            "pts": 19.71,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7091310",
+            "name": "Dwon Terrell Odom",
+            "team": "Steaua Bucuresti",
+            "team_id": "206953",
+            "games": 9,
+            "pts": 18.67,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7024113",
+            "name": "Donovan Richard Ivory",
+            "team": "CS Valcea 1924 Ramnicu Valcea",
+            "team_id": "4760111",
+            "games": 9,
+            "pts": 18.56,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7091567",
+            "name": "Elijah Jahi Miller",
+            "team": "CSM Targu Mures",
+            "team_id": "4681001",
+            "games": 8,
+            "pts": 18.38,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "5243537",
+            "name": "Nikola Jevtovic",
+            "team": "CS Rapid Bucuresti",
+            "team_id": "21850",
+            "games": 9,
+            "pts": 17.33,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7095137",
+            "name": "Darryl Latrell Morsell",
+            "team": "FC Arges Pitesti",
+            "team_id": "21677",
+            "games": 8,
+            "pts": 17.13,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "5408493",
+            "name": "David Ioan Rasoga",
+            "team": "CSM Petrolul BBA Ploiesti",
+            "team_id": "4627917",
+            "games": 9,
+            "pts": 16.89,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7095161",
+            "name": "Damion James Rosser",
+            "team": "CSO Voluntari",
+            "team_id": "4658613",
+            "games": 9,
+            "pts": 16.56,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7091322",
+            "name": "Zavian Xavier Mc Lean",
+            "team": "CSM Corona Brasov",
+            "team_id": "4760110",
+            "games": 7,
+            "pts": 16.29,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7095139",
+            "name": "Joshua Lewis Price",
+            "team": "FC Arges Pitesti",
+            "team_id": "21677",
+            "games": 7,
+            "pts": 16.14,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7091309",
+            "name": "Micah Montrae Thomas",
+            "team": "Steaua Bucuresti",
+            "team_id": "206953",
+            "games": 9,
+            "pts": 16.11,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7091542",
+            "name": "Nicholas Chapman Lynch",
+            "team": "CSM Petrolul BBA Ploiesti",
+            "team_id": "4627917",
+            "games": 9,
+            "pts": 16.11,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "6393643",
+            "name": "Vlad Razvan Nistor",
+            "team": "SCM Universitatea Craiova",
+            "team_id": "21670",
+            "games": 7,
+            "pts": 15.71,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7091515",
+            "name": "Skyler Tyrone Flatten",
+            "team": "CS SCM Politehnica Timisoara",
+            "team_id": "4680977",
+            "games": 9,
+            "pts": 15.33,
+            "three_pct": null,
+            "ft_pct": null
+        },
+        {
+            "id": "7095167",
+            "name": "Quincy Guerrier",
+            "team": "CSM CSU Raiffeisen Oradea",
+            "team_id": "21665",
+            "games": 8,
+            "pts": 15.25,
+            "three_pct": null,
+            "ft_pct": null
+        }
+    ]
+}
