@@ -75,7 +75,7 @@ def parse_standings(text):
 		# linkul fiecarei echipe
 		link = cells[team_pos].find("a")
 		# idul fiecarei echipe
-		id = link.get(TEAM_ID)
+		team_id = link.get(TEAM_ID)
 
 		# datele unei echipe
 		name = link.get_text(strip=True)
@@ -91,7 +91,7 @@ def parse_standings(text):
 			win_pct = None
 
 		# face dictionarul unei echipe
-		team = {"id": id, "name": name, "played": games, "wins": wins, "losses": losses, "win_pct": win_pct, "points": points}
+		team = {"id": team_id, "name": name, "played": games, "wins": wins, "losses": losses, "win_pct": win_pct, "points": points}
 		# si il adauga in lista de echipe
 		teams.append(team)
 
@@ -132,7 +132,7 @@ def parse_player_stats(text):
 		# numele jucatorului
 		name = link.get_text(strip=True)
 		# idul fiecarui jucator
-		id = link.get(PLAYER_ID)
+		player_id = link.get(PLAYER_ID)
 
 		# linkul pt echipa si idul echipei al fiecarui jucator
 		team_link = cells[team_pos].find("a")
@@ -152,9 +152,47 @@ def parse_player_stats(text):
 			average = float(average)
 
 		# face dictionarul unui jucator
-		player = {"id": id, "name": name, "team": team, "team_id": team_id, "games": games, "value": average}
+		player = {"id": player_id, "name": name, "team": team, "team_id": team_id, "games": games, "value": average}
 		# si il adauga in lista de jucatori
 		players.append(player)
 
 	# si returneaza lista cu datele fiecarui jucator
 	return players
+
+
+def percentage(made, attempted):
+	"""O functie care calculeaza procentajul pt aruncarile reusite"""
+	# verifica daca lipsesc valori
+	if made is None or attempted is None or attempted == 0:
+		return None
+	else:
+		return round(made / attempted * 100, 1)
+
+
+def merge_players(stats):
+	"""Creeaza un dictionar pt statistici"""
+	# face un dictionar pt fiecare jucator
+	players = {}
+	for stat, rows in stats.items():
+		for row in rows:
+			# ia idul jucatorului
+			player_id = row["id"]
+			if player_id not in players:
+				players[player_id] = {"id": row["id"], "name": row["name"], "team": row["team"],
+				                      "team_id": row["team_id"], "games": row["games"]}
+
+			# adauga valoarea pt jucator
+			players[player_id][stat] = row["value"]
+
+	# completeaza categoriile care lipsesc
+	for player in players.values():
+		for category in stats:
+			if category not in player:
+				player[category] = None
+
+		# calculeaza procentele pt aruncarile de 3p si freethrows
+		player["three_pct"] = percentage(player.get("three_made"), player.get("three_att"))
+		player["ft_pct"] = percentage(player.get("ft_made"), player.get("ft_att"))
+
+	# returneaza lista de jucatori
+	return list(players.values())
