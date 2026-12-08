@@ -4,84 +4,341 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LNBM – statistici</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#EEF1F4;--surface:#fff;--ink:#14202B;--muted:#5B6B7A;--line:#D5DCE3;--blue:#1F4E8C;--orange:#F26B1D;--win:#1E7A4D;--note:#FFF3D6;--note-ink:#5A4300}
-@media (prefers-color-scheme:dark){:root{--bg:#0E151C;--surface:#16212B;--ink:#E8EEF3;--muted:#93A3B2;--line:#26343F;--orange:#FF8A4C;--win:#5CCB92;--note:#3A2F0E;--note-ink:#F5DE9B}}
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+:root{
+  --paint:#1F3C9E; --paint-deep:#101F5E; --maple:#E6B56C; --maple-deep:#B97F2E;
+  --chalk:#FBF9F4; --ink:#14110B; --muted:#5F6676; --line:#DDE1E9;
+  --bg:#EEF0F5; --surface:#fff; --ball:#E9531D; --win:#17835A; --note:#FFF3D6; --note-ink:#5A4300;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif}
-header{background:#1F4E8C;color:#fff;padding:32px 20px 24px;border-bottom:5px solid var(--orange)}
-.wrap{max-width:1000px;margin:0 auto}
-h1{font:700 clamp(2rem,6vw,3.4rem)/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 8px;letter-spacing:.01em}
-header p{margin:0;opacity:.85}
-main{padding:24px 20px 56px}
-h2{font:600 1.7rem/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:36px 0 12px}
-.note{background:var(--note);color:var(--note-ink);padding:12px 14px;border-radius:6px;margin-bottom:8px}
-.note code{font-size:.9em}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
-input{flex:1 1 200px}
-.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+
+/* ---------- Hero: parchet ---------- */
+.hero{position:relative;overflow:hidden;color:var(--ink);border-bottom:10px solid var(--paint-deep);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%,rgba(90,45,0,.2)),
+    repeating-linear-gradient(90deg,transparent 0 71px,rgba(95,55,15,.3) 71px 72px),
+    repeating-linear-gradient(90deg,#E0AE66 0 72px,#D7A35A 72px 144px,#E5B56F 144px 216px,#DBA85F 216px 288px,#E2B169 288px 360px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:56px;padding-bottom:56px}
+h1{font:900 clamp(2.6rem,6.4vw,5.4rem)/.88 var(--display);overflow-wrap:anywhere;text-transform:uppercase;margin:0 0 18px;letter-spacing:-.005em}
+h1 span{display:block;color:var(--paint-deep)}
+.sub{margin:0 0 26px;max-width:46ch;font-weight:500;color:#3A2B12}
+.leaders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.leader{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:13px 15px;border-radius:14px;color:var(--chalk);
+  background:var(--paint-deep);box-shadow:0 10px 22px rgba(40,20,0,.25);transition:background .2s,transform .3s var(--ease),box-shadow .3s}
+.leader:hover{background:var(--paint);transform:translateY(-5px);box-shadow:0 16px 28px rgba(40,20,0,.3)}
+.leader:focus-visible{outline:3px solid var(--ball)}
+.leader .k,.leader .v,.leader .n,.leader .t{display:block}
+.leader .k{font-size:.8rem;opacity:.78}
+.leader .v{font:900 3rem/1 var(--display);color:var(--maple);font-variant-numeric:tabular-nums}
+.leader .n{font-weight:600;line-height:1.2;margin-top:2px;overflow-wrap:anywhere}
+.leader .t{font-size:.8rem;opacity:.7}
+.court-box{position:relative}
+.court{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 24px rgba(60,30,0,.35));transition:transform .25s ease-out}
+.court .key{fill:var(--paint);opacity:.93}
+.court .ln{fill:none;stroke:var(--chalk);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;
+  animation:draw 1.5s var(--ease) forwards;animation-delay:var(--d,0s)}
+.court .ballin{transform-box:fill-box;transform-origin:center;animation:ballin .7s var(--ease) 1.25s both}
+@keyframes ballin{from{opacity:0;transform:scale(.2)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- Navigare lipicioasă ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(238,240,245,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:6px;min-height:52px;overflow-x:auto}
+.nav a{color:var(--ink);text-decoration:none;padding:7px 13px;border-radius:999px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+.nav a:hover{background:rgba(31,60,158,.1)}
+.nav a[aria-current="true"]{background:var(--paint);color:#fff}
+.nav .sp{flex:1}
+.chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;white-space:nowrap;animation:pop2 .3s var(--ease)}
+.chip[hidden]{display:none}
+.chip:hover{border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--ball)}
+@keyframes pop2{from{opacity:0;transform:scale(.9)}}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--maple-deep);transform-origin:left;transform:scaleX(var(--s,0))}
+
+/* ---------- Secțiuni ---------- */
+main{padding:8px 0 56px}
+section{padding-top:52px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-bottom:16px}
+h2{font:900 clamp(2.1rem,5vw,3.2rem)/.9 var(--display);text-transform:uppercase;margin:0;letter-spacing:0}
+.hint{color:var(--muted);margin:6px 0 0;max-width:60ch;font-size:.95rem}
+.note{background:var(--note);color:var(--note-ink);padding:12px 14px;border-radius:10px;margin:20px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input[type=search]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0;transition:border-color .2s}
+select:hover,input:hover{border-color:#a9b2c4}
+input[type=search]{flex:1 1 220px}
+.seg{display:inline-flex;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{all:unset;cursor:pointer;position:relative;z-index:1;padding:6px 14px;border-radius:7px;transition:color .25s}
+.seg button[aria-pressed="true"]{color:#fff}
+.seg button:focus-visible{outline:3px solid var(--ball)}
+.seg .pill{position:absolute;top:3px;bottom:3px;left:3px;border-radius:7px;background:var(--paint);transition:transform .35s var(--ease),width .35s var(--ease)}
+
+/* ---------- Tabele ---------- */
+.scroll{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{white-space:normal;vertical-align:bottom;font-weight:600;color:var(--muted);font-size:.9rem;background:var(--surface)}
+td.n,th.n{text-align:right;white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}
-td.n,th.n{text-align:right}
-th button{all:unset;cursor:pointer;font-weight:600;color:var(--muted)}
-th[aria-sort="ascending"] button::after{content:" ▲";font-size:.7em}
-th[aria-sort="descending"] button::after{content:" ▼";font-size:.7em}
+tbody tr[data-k]{cursor:pointer;transition:background .15s}
+tbody tr[data-k]:hover{background:#F2F5FD}
+tbody tr.sel{background:#FFF3DA;box-shadow:inset 5px 0 0 var(--maple-deep)}
+th button{all:unset;cursor:pointer}
+th button:hover{color:var(--ink)}
+th button:focus-visible{outline:3px solid var(--ball)}
+th[aria-sort="ascending"] button::after{content:"\a0▲";font-size:.7em}
+th[aria-sort="descending"] button::after{content:"\a0▼";font-size:.7em}
 th[aria-sort="ascending"] button,th[aria-sort="descending"] button{color:var(--ink)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-td.rank{color:var(--muted);width:1%}
+td.rank{width:1%}
+.rk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:800 1rem/1 var(--display);color:var(--muted);background:var(--bg)}
+.rk.r1{background:var(--maple);color:var(--ink)}
+.rk.r2{background:#CFD3DC;color:var(--ink)}
+.rk.r3{background:#D9A57A;color:var(--ink)}
 td.pos{color:var(--win);font-weight:600}
-ol.chart{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:6px}
-.chart li{display:grid;grid-template-columns:minmax(120px,200px) 1fr 3.2rem;gap:12px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line)}
-.chart li:last-child{border-bottom:0}
-.chart .who{display:flex;flex-direction:column;line-height:1.2;font-weight:500}
+td.big{font:800 1.3rem/1 var(--display)}
+.team{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.12)}
+.pct{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.pct .trk{width:74px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.pct .trk i{display:block;height:100%;background:var(--win);border-radius:4px;transform-origin:left}
+.fresh .pct .trk i{animation:grow .9s var(--ease) both;animation-delay:.2s}
+@keyframes grow{from{transform:scaleX(0)}}
+.empty{padding:18px;color:var(--muted)}
+#players{max-height:70vh}
+#players thead th{position:sticky;top:0;z-index:1;box-shadow:inset 0 -1px 0 var(--line)}
+
+/* ---------- Carduri echipe ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.cards[hidden]{display:none}
+.tcard{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:18px 16px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,border-color .2s;animation:rise .5s var(--ease) both;animation-delay:calc(var(--i)*35ms)}
+.tcard::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.tcard:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 14px 26px rgba(20,25,60,.14)}
+.tcard:focus-visible{outline:3px solid var(--ball)}
+.tcard.sel{border-color:var(--maple-deep);box-shadow:0 0 0 3px rgba(185,127,46,.3)}
+.tcard .nm{grid-column:1/-1;font-weight:600;display:flex;align-items:center;gap:8px;min-height:3em;line-height:1.2}
+.tcard .rec{font:900 2.8rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tcard .rec small{font-size:1.6rem;color:var(--muted);font-weight:800}
+.tcard .ft{grid-column:1/-1;color:var(--muted);font-size:.85rem}
+.wr{--p:0;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--win) calc(var(--p)*1%),var(--bg) 0);animation:fillp 1.1s var(--ease) both;animation-delay:calc(var(--i)*35ms + .15s)}
+.wr span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);font-weight:600;font-size:.85rem}
+@keyframes fillp{from{--p:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* ---------- Clasament jucători ---------- */
+ol.chart{list-style:none;margin:0;padding:6px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.chart li{display:grid;grid-template-columns:1.8rem 2.4rem minmax(130px,230px) 1fr 3.6rem;gap:12px;align-items:center;padding:8px 16px}
+.chart .r{font:900 1.4rem/1 var(--display);color:var(--muted)}
+.chart li:first-child .r{color:var(--ball)}
+.av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#fff;font:800 .95rem/1 var(--display);letter-spacing:.03em;flex:none}
+.chart .who{all:unset;cursor:pointer;display:flex;flex-direction:column;line-height:1.2;font-weight:600}
+.chart .who:hover span:first-child{text-decoration:underline}
+.chart .who:focus-visible{outline:3px solid var(--ball)}
 .chart small{color:var(--muted);font-weight:400}
-.chart .bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
-.chart .bar i{display:block;height:100%;background:var(--orange);border-radius:6px}
-.chart b{text-align:right;font-variant-numeric:tabular-nums}
-.empty{padding:16px;color:var(--muted)}
-.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
-.seg button{font:inherit;color:var(--ink);background:none;border:0;padding:8px 14px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
-@media (max-width:560px){.chart li{grid-template-columns:1fr 3rem}.chart .bar{grid-column:1/-1;order:3}}
+.chart .bar{height:16px;background:var(--bg);border-radius:8px;overflow:hidden}
+.chart .bar i{display:block;height:100%;background:var(--paint);border-radius:8px;transform-origin:left;animation:grow .8s var(--ease) both;animation-delay:calc(var(--i)*60ms)}
+.chart li:first-child .bar i{background:var(--ball)}
+.chart b{text-align:right;font:900 1.6rem/1 var(--display);font-variant-numeric:tabular-nums}
+
+/* ---------- Hartă ---------- */
+.plot{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px}
+#scatter{width:100%;height:auto;display:block}
+#scatter .g{stroke:var(--line);stroke-width:1}
+#scatter .avg{stroke:var(--ball);stroke-width:1.5;stroke-dasharray:5 5;opacity:.7}
+#scatter .avt{fill:var(--ball);font-size:11px;font-weight:600}
+#scatter .tk{fill:var(--muted);font-size:12px}
+#scatter .ax{fill:var(--ink);font-size:13px;font-weight:600}
+#scatter circle{stroke:#fff;stroke-width:1.5;cursor:pointer;opacity:.85;transition:cx .8s var(--ease),cy .8s var(--ease),opacity .3s,r .2s,stroke-width .2s}
+#scatter.boot circle{transition:opacity .3s,r .2s}
+#scatter circle:hover,#scatter circle:focus-visible{opacity:1;stroke:var(--ink);stroke-width:2.5;outline:none}
+#scatter circle.dim{opacity:.1}
+#scatter .lb{font-size:12px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none;animation:fade .5s ease both}
+@keyframes fade{from{opacity:0}}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:8px 11px;border-radius:9px;font-size:.85rem;line-height:1.35;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:3;white-space:nowrap}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-size:.95rem}
+.tip span{opacity:.75}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lg{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.88rem;font-weight:500;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.lg:hover{transform:translateY(-2px);border-color:var(--ink)}
+.lg.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lg:focus-visible{outline:3px solid var(--ball)}
+.lg .dot{width:10px;height:10px;box-shadow:none}
+
+/* ---------- Fișa jucătorului ---------- */
+dialog{border:0;padding:0;border-radius:20px;width:min(580px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--surface);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(10,18,50,.6);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.card-top{position:relative;padding:22px 24px 18px;color:var(--chalk);background:linear-gradient(135deg,var(--paint) 0%,var(--paint-deep) 100%);border-bottom:8px solid var(--maple)}
+.card-top .row{display:flex;gap:14px;align-items:center}
+.card-top .av{width:56px;height:56px;font-size:1.4rem;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.card-top h3{font:900 2.1rem/.95 var(--display);text-transform:uppercase;margin:0 40px 6px 0;overflow-wrap:anywhere}
+.card-top p{margin:0;opacity:.85;display:flex;align-items:center;gap:8px}
+.x{all:unset;cursor:pointer;position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);font-size:1.2rem;transition:background .2s,transform .3s var(--ease)}
+.x:hover{background:rgba(255,255,255,.3);transform:rotate(90deg)}
+.x:focus-visible{outline:3px solid var(--maple)}
+.card-body{padding:16px 24px 24px}
+.cmp{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.cmp select{flex:1 1 220px}
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.ring{display:flex;align-items:center;gap:12px}
+.ring svg{width:84px;height:84px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .tr{stroke:var(--bg)}
+.ring .pg{transition:stroke-dasharray 1s var(--ease)}
+.ring strong{display:block;font:900 1.9rem/1 var(--display)}
+.ring span{color:var(--muted);font-size:.85rem}
+.stat{display:grid;grid-template-columns:7.5rem 1fr 4.6rem;gap:10px;align-items:center;padding:6px 0}
+.stat .l{font-size:.92rem}
+.stat .l em{display:block;font-style:normal;color:var(--muted);font-size:.78rem}
+.stat .b{position:relative;height:12px;border-radius:6px;background:var(--bg)}
+.stat .b.dual{height:18px}
+.stat .b i{position:absolute;left:0;height:100%;border-radius:6px;background:var(--paint);transition:width .9s var(--ease)}
+.stat .b.dual i{height:8px;top:0}
+.stat .b.dual i.two{top:auto;bottom:0;background:var(--ball)}
+.stat .b u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55;text-decoration:none;border-radius:1px}
+.stat strong{text-align:right;font:900 1.35rem/1 var(--display)}
+.stat strong s{display:block;text-decoration:none;color:var(--ball);font-size:1.05rem}
+.note2{margin:10px 0 0;color:var(--muted);font-size:.82rem;display:flex;gap:6px;align-items:center}
+.note2 u{display:inline-block;width:2px;height:12px;background:var(--ink);opacity:.55;text-decoration:none}
+
+footer{color:var(--muted);font-size:.85rem;padding:8px 0 40px}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:36px}
+  .court-box{max-width:440px}
+}
+@media (max-width:560px){
+  .leaders{grid-template-columns:1fr}
+  .leader{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center}
+  .leader .k{grid-column:1/-1}
+  .chart li{grid-template-columns:1.6rem 2.2rem 1fr 3rem;gap:6px 10px}
+  .chart .bar{grid-column:3/-1;grid-row:2}
+  .rings{grid-template-columns:1fr}
+  .stat{grid-template-columns:6rem 1fr 4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>Liga Națională de Baschet Masculin</h1>
-  <p id="meta">Se încarcă datele…</p>
-</div></header>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Liga Națională <span>de Baschet Masculin</span></h1>
+      <p class="sub" id="meta">Se încarcă datele…</p>
+      <div class="leaders" id="leaders" aria-label="Liderii sezonului"></div>
+    </div>
+    <div class="court-box">
+      <svg class="court" id="court" viewBox="0 0 500 470" role="img" aria-label="Teren de baschet, jumătate de teren"></svg>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" id="nav" aria-label="Secțiuni">
+  <div class="wrap">
+    <a href="#clasament">Clasament</a>
+    <a href="#top">Top jucători</a>
+    <a href="#harta">Hartă</a>
+    <a href="#jucatori">Toți jucătorii</a>
+    <span class="sp"></span>
+    <button class="chip" id="chip" type="button" hidden aria-label="Elimină filtrul de echipă"><span class="dot" id="chipDot"></span><span id="chipName"></span><span aria-hidden="true">×</span></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</nav>
+
 <main><div class="wrap">
   <div id="banner"></div>
 
-  <h2>Clasament echipe</h2>
-  <div class="scroll" id="teams"></div>
-
-  <h2>Topul jucătorilor (medii pe meci)</h2>
-  <div class="tools">
-    <label for="metric" style="position:absolute;left:-9999px">Statistica</label>
-    <select id="metric"></select>
-    <label for="teamFilter" style="position:absolute;left:-9999px">Echipa</label>
-    <select id="teamFilter"><option value="">Toate echipele</option></select>
-  </div>
-  <ol class="chart" id="chart"></ol>
-
-  <h2>Jucători</h2>
-  <div class="tools">
-    <label for="q" style="position:absolute;left:-9999px">Caută jucător</label>
-    <input id="q" type="search" placeholder="Caută după nume">
-    <div class="seg" role="group" aria-label="Tipul tabelului">
-      <button type="button" data-v="gen" aria-pressed="true">General</button>
-      <button type="button" data-v="shoot" aria-pressed="false">Aruncări</button>
+  <section id="clasament">
+    <div class="head">
+      <div>
+        <h2>Clasament echipe</h2>
+        <p class="hint">Apasă pe o echipă ca să vezi doar jucătorii ei. În tabel, apasă pe un antet ca să sortezi.</p>
+      </div>
+      <div class="seg" id="tseg" role="group" aria-label="Aspectul clasamentului">
+        <span class="pill"></span>
+        <button type="button" data-v="table" aria-pressed="true">Tabel</button>
+        <button type="button" data-v="cards" aria-pressed="false">Carduri</button>
+      </div>
     </div>
-  </div>
-  <div class="scroll" id="players"></div>
+    <div class="scroll" id="teams"></div>
+    <div class="cards" id="tcards" hidden></div>
+  </section>
+
+  <section id="top">
+    <div class="head">
+      <div>
+        <h2>Cei mai buni jucători</h2>
+        <p class="hint">Medii pe meci. Apasă pe un nume ca să deschizi fișa jucătorului.</p>
+      </div>
+      <div class="tools">
+        <label for="teamFilter" style="position:absolute;left:-9999px">Echipa</label>
+        <select id="teamFilter"><option value="">Toate echipele</option></select>
+        <label for="metric" style="position:absolute;left:-9999px">Statistica</label>
+        <select id="metric"></select>
+      </div>
+    </div>
+    <ol class="chart" id="chart"></ol>
+  </section>
+
+  <section id="harta">
+    <div class="head">
+      <div>
+        <h2>Harta jucătorilor</h2>
+        <p class="hint">Fiecare cerc e un jucător. Mărimea arată meciurile jucate, iar liniile punctate marchează media ligii. Apasă pe o echipă din legendă ca să o evidențiezi.</p>
+      </div>
+      <div class="tools">
+        <label for="sx" style="position:absolute;left:-9999px">Axa orizontală</label>
+        <select id="sx"></select>
+        <label for="sy" style="position:absolute;left:-9999px">Axa verticală</label>
+        <select id="sy"></select>
+      </div>
+    </div>
+    <div class="plot" id="plot">
+      <svg id="scatter" class="boot" viewBox="0 0 720 420" aria-label="Grafic cu jucătorii"></svg>
+      <div class="tip" id="tip" role="status"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section id="jucatori">
+    <div class="head">
+      <div><h2>Toți jucătorii</h2></div>
+    </div>
+    <div class="tools" style="margin-bottom:12px">
+      <label for="q" style="position:absolute;left:-9999px">Caută jucător</label>
+      <input id="q" type="search" placeholder="Caută după nume">
+      <div class="seg" id="seg" role="group" aria-label="Tipul tabelului">
+        <span class="pill"></span>
+        <button type="button" data-v="gen" aria-pressed="true">General</button>
+        <button type="button" data-v="shoot" aria-pressed="false">Aruncări</button>
+      </div>
+    </div>
+    <div class="scroll" id="players"></div>
+  </section>
 </div></main>
 
+<footer><div class="wrap">Sursa datelor: widgeturile BasketHotel folosite de frbaschet.ro.</div></footer>
+
+<dialog id="dlg" aria-label="Fișa jucătorului"></dialog>
+
 <script>
-// Date de test, în formatul scris de scraper (vezi README). Se folosesc doar dacă nu există data.json.
+// Date de test, în formatul scris de scraper. Se folosesc doar dacă nu există data.json.
 const DEMO = (() => {
   const L = 'ABCDEFGH'.split('');
   const teams = L.map((l, i) => { const p = 14, w = 14 - i * 2 + (i % 2); return { name: 'Echipa ' + l, played: p, wins: w, losses: p - w, win_pct: +(w / p * 100).toFixed(1), points: p + w }; });
@@ -100,11 +357,14 @@ const DEMO = (() => {
 })();
 
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = v => (v === null || v === undefined || v === '' || !Number.isFinite(+v)) ? null : +v;
 const f1 = v => v === null ? '–' : v.toFixed(1);
 const pc = v => v === null ? '–' : v.toFixed(1) + '%';
 const int = v => v === null ? '–' : v;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SVGNS = 'http://www.w3.org/2000/svg';
 
 async function load() {
   for (const url of ['../data/data.json', 'data.json']) {
@@ -113,87 +373,241 @@ async function load() {
   return { data: DEMO, demo: true };
 }
 
-// Tabel generic, sortabil prin click pe antet
-function table(host, cols, rows, st) {
-  const sorted = [...rows].sort((a, b) => {
+const METRICS = [
+  { key: 'pts', label: 'Puncte' }, { key: 'reb', label: 'Recuperări' }, { key: 'ast', label: 'Pase decisive' },
+  { key: 'stl', label: 'Mingi furate' }, { key: 'blk', label: 'Contre' }, { key: 'three_made', label: '3 puncte reușite' }
+];
+const SCAT = [...METRICS, { key: 'three_pct', label: '3p %', pct: 1 }, { key: 'ft_pct', label: 'Libere %', pct: 1 }, { key: 'ft_made', label: 'Libere reușite' }];
+
+// ---------------------------------------------------------------- Terenul din hero
+const COURT_LINES = [
+  ['M10 10H490V460H10Z', 0],
+  ['M170 460V270H330V460', .25],
+  ['M190 270A60 60 0 0 1 310 270', .45],
+  ['M40 460V297A237 237 0 0 1 460 297V460', .6],
+  ['M210 407A40 40 0 0 1 290 407', .85],
+  ['M190 10A60 60 0 0 0 310 10', 1.0],
+  ['M220 420H280', 1.05]
+];
+function drawCourt() {
+  const svg = $('#court');
+  svg.innerHTML = '<rect class="key" x="170" y="270" width="160" height="190"/>' +
+    COURT_LINES.map(([d, delay]) => `<path class="ln" pathLength="1" d="${d}" style="--d:${delay}s"/>`).join('') +
+    '<path class="ln" pathLength="1" d="M190 270A60 60 0 0 0 310 270" style="--d:.5s;stroke-dasharray:.04 .04"/>' +
+    '<circle class="ln" pathLength="1" cx="250" cy="407" r="11" style="--d:.9s"/>';
+  const ball = document.createElementNS(SVGNS, 'g');
+  ball.setAttribute('transform', 'translate(250 407)');
+  ball.innerHTML = '<g class="ballin"><circle r="15" fill="#E9531D"/><g fill="none" stroke="#5A1A03" stroke-width="1.7" stroke-linecap="round"><path d="M-15 0H15M0 -15V15"/><path d="M-10.6 -10.6Q-3 0 -10.6 10.6"/><path d="M10.6 -10.6Q3 0 10.6 10.6"/><circle r="15" stroke-width="2"/></g></g>';
+  svg.append(ball);
+}
+(() => {
+  const box = $('.court-box'), c = $('#court');
+  box.addEventListener('pointermove', e => {
+    if (REDUCED || e.pointerType === 'touch') return;
+    const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 9}deg)`;
+  });
+  box.addEventListener('pointerleave', () => c.style.transform = '');
+})();
+
+function countUp(el, to, dec = 1) {
+  if (REDUCED) { el.textContent = to.toFixed(dec); return; }
+  const t0 = performance.now(), dur = 1100;
+  const step = t => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = (to * e).toFixed(dec);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Butoane segmentate cu „pastilă” care alunecă
+const segMovers = [];
+function seg(el, onPick) {
+  const pill = el.querySelector('.pill');
+  const move = () => { const b = el.querySelector('[aria-pressed="true"]'); pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft - 3}px)`; };
+  el.querySelectorAll('button').forEach(b => b.onclick = () => {
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    move(); onPick(b.dataset.v);
+  });
+  segMovers.push(move); move();
+}
+
+// ---------------------------------------------------------------- Tabel sortabil cu animație la reordonare
+function flip(host, mutate) {
+  const first = new Map();
+  host.querySelectorAll('tbody tr[data-k]').forEach(tr => first.set(tr.dataset.k, tr.getBoundingClientRect().top));
+  mutate();
+  if (REDUCED) return;
+  host.querySelectorAll('tbody tr[data-k]').forEach(tr => {
+    const was = first.get(tr.dataset.k);
+    if (was === undefined) return;
+    const dy = was - tr.getBoundingClientRect().top;
+    if (dy) tr.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  });
+}
+function sortRows(rows, st) {
+  return [...rows].sort((a, b) => {
     const x = a[st.key], y = b[st.key];
     if (x === null || x === undefined) return 1;
     if (y === null || y === undefined) return -1;
     const c = (typeof x === 'number' && typeof y === 'number') ? x - y : String(x).localeCompare(String(y), 'ro');
     return st.dir * c;
   });
-  host.innerHTML = '<table><thead><tr>' + cols.map(c =>
-    `<th scope="col" class="${c.num ? 'n' : ''}" aria-sort="${st.key === c.key ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-k="${c.key}">${esc(c.label)}</button></th>`).join('')
-    + '</tr></thead><tbody>' + (sorted.length ? sorted.map((r, i) => '<tr>' + cols.map(c =>
-      `<td class="${c.num ? 'n' : ''} ${c.cls || ''}">${c.key === '#' ? i + 1 : c.fmt ? c.fmt(r[c.key]) : esc(r[c.key] ?? '–')}</td>`).join('') + '</tr>').join('')
-      : `<tr><td colspan="${cols.length}" class="empty">Nu există rezultate.</td></tr>`) + '</tbody></table>';
-  host.querySelectorAll('th button').forEach(b => b.onclick = () => {
-    const k = b.dataset.k, col = cols.find(c => c.key === k);
-    st.dir = st.key === k ? -st.dir : (col.num ? -1 : 1);
-    st.key = k;
-    table(host, cols, rows, st);
-    host.querySelector(`th button[data-k="${k}"]`).focus();
-  });
+}
+function table(host, cols, rows, st, opt = {}) {
+  const sorted = sortRows(rows, st);
+  const cell = (c, r, i) => `<td class="${c.num ? 'n' : ''} ${c.cls || ''}">${c.html ? c.html(r, i) : c.fmt ? c.fmt(r[c.key]) : esc(r[c.key] ?? '–')}</td>`;
+  host.classList.toggle('fresh', !!opt.fresh);
+  host.innerHTML = '<table><thead><tr>' + cols.map(c => c.key
+    ? `<th scope="col" class="${c.num ? 'n' : ''}" aria-sort="${st.key === c.key ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-k="${c.key}">${esc(c.label)}</button></th>`
+    : `<th scope="col" class="${c.num ? 'n' : ''}">${esc(c.label)}</th>`).join('')
+    + '</tr></thead><tbody>' + (sorted.length ? sorted.map((r, i) =>
+      `<tr data-k="${esc(opt.rowKey(r))}" tabindex="0" class="${opt.isSel && opt.isSel(r) ? 'sel' : ''}">` + cols.map(c => cell(c, r, i)).join('') + '</tr>').join('')
+      : `<tr><td colspan="${cols.length}" class="empty">Nu există rezultate. Încearcă alt nume sau alege „Toate echipele”.</td></tr>`) + '</tbody></table>';
+  const redo = () => table(host, cols, rows, st, { ...opt, fresh: false });
+  host.onclick = e => {
+    const b = e.target.closest('th button');
+    if (b) {
+      const k = b.dataset.k, col = cols.find(c => c.key === k);
+      st.dir = st.key === k ? -st.dir : (col.num ? -1 : 1);
+      st.key = k;
+      flip(host, redo);
+      host.querySelector(`th button[data-k="${k}"]`).focus();
+      return;
+    }
+    const tr = e.target.closest('tbody tr[data-k]');
+    if (tr && opt.onRow) opt.onRow(tr.dataset.k);
+  };
+  host.onkeydown = e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const tr = e.target.closest('tbody tr[data-k]');
+    if (tr && opt.onRow) { e.preventDefault(); opt.onRow(tr.dataset.k); }
+  };
 }
 
-const METRICS = [
-  { key: 'pts', label: 'Puncte' }, { key: 'reb', label: 'Recuperări' }, { key: 'ast', label: 'Pase decisive' },
-  { key: 'stl', label: 'Mingi furate' }, { key: 'blk', label: 'Contre' }, { key: 'three_made', label: 'Aruncări de 3 puncte reușite' }
-];
-
-function bars(players, key) {
-  const top = players.filter(p => p[key] !== null).sort((a, b) => b[key] - a[key]).slice(0, 8);
-  const max = top.length ? top[0][key] || 1 : 1;
-  $('#chart').innerHTML = top.length ? top.map(p =>
-    `<li><span class="who">${esc(p.name)}<small>${esc(p.team)}</small></span><span class="bar"><i style="width:${p[key] / max * 100}%"></i></span><b>${p[key].toFixed(1)}</b></li>`).join('')
-    : '<li class="empty">Niciun jucător pentru filtrul ales.</li>';
-}
-
+// ---------------------------------------------------------------- Aplicația
 (async () => {
   const { data, demo } = await load();
 
-  // Normalizare: scraperul poate trimite numere ca text
   const teams = (data.teams || []).map(t => {
     const w = num(t.wins), l = num(t.losses);
     const calc = (w !== null && l !== null && w + l > 0) ? w / (w + l) * 100 : null;
     return { id: t.id != null ? String(t.id) : null, name: t.name, played: num(t.played), wins: w, losses: l, win_pct: num(t.win_pct) ?? calc, points: num(t.points) };
   });
   const FIELDS = ['games', 'pts', 'reb', 'ast', 'stl', 'blk', 'three_made', 'three_att', 'three_pct', 'ft_made', 'ft_att', 'ft_pct'];
-  const players = (data.players || []).map(p => {
-    const o = { id: p.id != null ? String(p.id) : null, name: p.name, team: p.team, team_id: p.team_id != null ? String(p.team_id) : null };
+  const players = (data.players || []).map((p, i) => {
+    const o = { id: p.id != null ? String(p.id) : 'p' + i, name: p.name, team: p.team, team_id: p.team_id != null ? String(p.team_id) : null };
     FIELDS.forEach(k => o[k] = num(p[k]));
     if (o.three_pct === null && o.three_att > 0 && o.three_made !== null) o.three_pct = o.three_made / o.three_att * 100;
     if (o.ft_pct === null && o.ft_att > 0 && o.ft_made !== null) o.ft_pct = o.ft_made / o.ft_att * 100;
     return o;
   });
+  const byId = new Map(players.map(p => [p.id, p]));
 
-  // Antet + banner
-  const d = data.scraped_at ? new Date(data.scraped_at) : null;
-  $('#meta').textContent = demo ? 'Date de test'
-    : 'Actualizat: ' + (d && !isNaN(d) ? d.toLocaleString('ro-RO', { dateStyle: 'long', timeStyle: 'short' }) : (data.scraped_at || 'necunoscut'));
-  if (demo) $('#banner').innerHTML = '<div class="note" role="status"><strong>Nu am găsit data.json, deci vezi date de test.</strong> Rulează scraperul, apoi pornește un server local din rădăcina proiectului cu <code>python -m http.server</code> și deschide <code>http://localhost:8000/web/</code>. Dacă deschizi fișierul direct din folder, browserul blochează citirea datelor.</div>';
-
-  // Clasament
-  const tCols = [
-    { key: '#', label: '#', cls: 'rank' }, { key: 'name', label: 'Echipa' },
-    { key: 'played', label: 'Meciuri', num: 1, fmt: int }, { key: 'wins', label: 'Victorii', num: 1, fmt: int, cls: 'pos' },
-    { key: 'losses', label: 'Înfrângeri', num: 1, fmt: int }, { key: 'win_pct', label: '% victorii', num: 1, fmt: v => v === null ? '–' : v.toFixed(0) + '%' },
-    { key: 'points', label: 'Puncte', num: 1, fmt: int }
-  ];
-  table($('#teams'), tCols, teams, { key: 'points', dir: -1 });
-
-  // Filtre
   // Legăm jucătorii de echipe după ID; numele diferă între surse („Dinamo” vs „CS Dinamo”)
   const key = x => x.team_id ?? x.team;
   const opts = new Map();
   teams.forEach(t => opts.set(t.id ?? t.name, t.name));
   players.forEach(p => { const k = key(p); if (k && !opts.has(k)) opts.set(k, p.team); });
   const options = [...opts].sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'ro'));
+  const teamName = k => opts.get(k) ?? k;
+  const colorOf = new Map(options.map(([k], i) => [k, `hsl(${(i * 137.508) % 360} 62% 42%)`]));
+  const tcolor = k => colorOf.get(k) || '#888';
+  const shortTeam = n => String(n).replace(/^(CSM|CSO|CSU|SCMU|SCM|CS|FC)\s+/i, '');
+  const initials = n => { const w = String(n).split(' ').filter(x => !/^(jr|sr|ii|iii|iv)\.?$/i.test(x)); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); };
+  const avatar = p => `<span class="av" style="background:${tcolor(key(p))}" aria-hidden="true">${esc(initials(p.name))}</span>`;
+
+  // Antet
+  const d = data.scraped_at ? new Date(data.scraped_at) : null;
+  const when = demo ? 'Date de test' : 'Actualizat ' + (d && !isNaN(d) ? d.toLocaleString('ro-RO', { dateStyle: 'long', timeStyle: 'short' }) : (data.scraped_at || 'la o dată necunoscută'));
+  $('#meta').textContent = `${teams.length} echipe, ${players.length} jucători. ${when}.`;
+  if (demo) $('#banner').innerHTML = '<div class="note" role="status"><strong>Nu am găsit data.json, deci vezi date de test.</strong> Rulează scraperul, apoi pornește un server local din rădăcina proiectului cu <code>python -m http.server</code> și deschide <code>http://localhost:8000/web/</code>. Dacă deschizi fișierul direct din folder, browserul blochează citirea datelor.</div>';
+
+  drawCourt();
+
+  // Liderii din hero
+  const leaders = [['pts', 'Cel mai bun marcator'], ['reb', 'Cel mai bun la recuperări'], ['ast', 'Cele mai multe pase decisive']]
+    .map(([k, label]) => ({ k, label, p: players.filter(p => p[k] !== null).sort((a, b) => b[k] - a[k])[0] })).filter(x => x.p);
+  $('#leaders').innerHTML = leaders.map(x =>
+    `<button class="leader" type="button" data-id="${esc(x.p.id)}"><span class="k">${esc(x.label)}</span><span class="v" data-to="${x.p[x.k]}">0.0</span><span><span class="n">${esc(x.p.name)}</span><span class="t">${esc(x.p.team)}</span></span></button>`).join('');
+  $$('#leaders .v').forEach(el => setTimeout(() => countUp(el, +el.dataset.to), REDUCED ? 0 : 900));
+  $('#leaders').onclick = e => { const b = e.target.closest('.leader'); if (b) openPlayer(byId.get(b.dataset.id)); };
+
+  // ---- Clasament echipe (tabel sau carduri)
+  let teamSel = '', tview = 'table';
+  const teamSt = { key: 'points', dir: -1 };
+  const tKey = t => t.id ?? t.name;
+  const rkBadge = i => `<span class="rk ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}</span>`;
+  const tCols = [
+    { label: '#', cls: 'rank', html: (r, i) => rkBadge(i) },
+    { key: 'name', label: 'Echipa', html: r => `<span class="team"><span class="dot" style="background:${tcolor(tKey(r))}"></span>${esc(r.name)}</span>` },
+    { key: 'played', label: 'Meciuri', num: 1, fmt: int },
+    { key: 'wins', label: 'Victorii', num: 1, fmt: int, cls: 'pos' },
+    { key: 'losses', label: 'Înfrângeri', num: 1, fmt: int },
+    { key: 'win_pct', label: '% victorii', num: 1, html: r => r.win_pct === null ? '–' : `<span class="pct"><span class="trk"><i style="width:${r.win_pct}%"></i></span>${r.win_pct.toFixed(0)}%</span>` },
+    { key: 'points', label: 'Puncte', num: 1, fmt: int, cls: 'big' }
+  ];
+  let firstTeams = true;
+  function renderTeams() {
+    const cards = tview === 'cards';
+    $('#teams').hidden = cards; $('#tcards').hidden = !cards;
+    if (cards) {
+      $('#tcards').innerHTML = sortRows(teams, teamSt).map((t, i) =>
+        `<button class="tcard ${tKey(t) === teamSel ? 'sel' : ''}" type="button" data-k="${esc(tKey(t))}" style="--c:${tcolor(tKey(t))};--i:${i}">
+          <span class="nm">${rkBadge(i)}${esc(t.name)}</span>
+          <span class="rec">${int(t.wins)}<small>–</small>${int(t.losses)}</span>
+          <span class="wr" style="--p:${t.win_pct ?? 0}"><span>${t.win_pct === null ? '–' : t.win_pct.toFixed(0) + '%'}</span></span>
+          <span class="ft">${int(t.points)} puncte, ${int(t.played)} meciuri</span></button>`).join('');
+    } else {
+      table($('#teams'), tCols, teams, teamSt, { rowKey: tKey, isSel: r => tKey(r) === teamSel, onRow: k => setTeam(teamSel === k ? '' : k, true), fresh: firstTeams });
+    }
+    firstTeams = false;
+  }
+  $('#tcards').onclick = e => { const c = e.target.closest('.tcard'); if (c) setTeam(teamSel === c.dataset.k ? '' : c.dataset.k, true); };
+  seg($('#tseg'), v => { tview = v; renderTeams(); });
+
+  // ---- Filtre
   $('#teamFilter').insertAdjacentHTML('beforeend', options.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join(''));
   $('#metric').innerHTML = METRICS.map(m => `<option value="${m.key}">${esc(m.label)}</option>`).join('');
+  $('#sx').innerHTML = SCAT.map(m => `<option value="${m.key}">${esc(m.label)}</option>`).join('');
+  $('#sy').innerHTML = SCAT.map(m => `<option value="${m.key}">${esc(m.label)}</option>`).join('');
+  $('#sx').value = 'pts'; $('#sy').value = 'ast';
 
-  // Tabelul de jucători are două vederi: general și aruncări
-  const base = [{ key: 'name', label: 'Jucător' }, { key: 'team', label: 'Echipa' }, { key: 'games', label: 'Meciuri', num: 1, fmt: int }];
+  const renderLegend = () => {
+    $('#legend').innerHTML = options.map(([k, n]) => `<button class="lg ${teamSel === k ? 'on' : ''}" type="button" data-k="${esc(k)}" aria-pressed="${teamSel === k}"><span class="dot" style="background:${tcolor(k)}"></span>${esc(shortTeam(n))}</button>`).join('');
+  };
+  $('#legend').onclick = e => { const b = e.target.closest('.lg'); if (b) setTeam(teamSel === b.dataset.k ? '' : b.dataset.k, false); };
+  const renderChip = () => {
+    $('#chip').hidden = !teamSel;
+    if (teamSel) { $('#chipName').textContent = shortTeam(teamName(teamSel)); $('#chipDot').style.background = tcolor(teamSel); }
+  };
+  $('#chip').onclick = () => setTeam('', false);
+
+  function setTeam(k, scroll) {
+    teamSel = k;
+    $('#teamFilter').value = k;
+    renderTeams(); renderBars(); renderPlayers(); updateScatter(); renderLegend(); renderChip();
+    if (scroll && k) $('#top').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+  }
+  const inTeam = p => !teamSel || key(p) === teamSel;
+
+  // ---- Clasament jucători (bare)
+  function renderBars() {
+    const k = $('#metric').value;
+    const top = players.filter(inTeam).filter(p => p[k] !== null).sort((a, b) => b[k] - a[k]).slice(0, 8);
+    const max = top.length ? top[0][k] || 1 : 1;
+    $('#chart').innerHTML = top.length ? top.map((p, i) =>
+      `<li><span class="r">${i + 1}</span>${avatar(p)}<button class="who" type="button" data-id="${esc(p.id)}"><span>${esc(p.name)}</span><small>${esc(p.team)}</small></button><span class="bar"><i style="width:${p[k] / max * 100}%;--i:${i}"></i></span><b>${p[k].toFixed(1)}</b></li>`).join('')
+      : '<li class="empty" style="display:block">Niciun jucător pentru filtrul ales.</li>';
+  }
+  $('#chart').onclick = e => { const b = e.target.closest('.who'); if (b) openPlayer(byId.get(b.dataset.id)); };
+
+  // ---- Tabelul de jucători
+  const base = [
+    { key: 'name', label: 'Jucător' },
+    { key: 'team', label: 'Echipa', html: r => `<span class="team"><span class="dot" style="background:${tcolor(key(r))}"></span>${esc(r.team)}</span>` },
+    { key: 'games', label: 'Meciuri', num: 1, fmt: int }];
   const VIEWS = {
     gen: { sort: 'pts', cols: [...base,
       { key: 'pts', label: 'Puncte', num: 1, fmt: f1 }, { key: 'reb', label: 'Recuperări', num: 1, fmt: f1 }, { key: 'ast', label: 'Pase dec.', num: 1, fmt: f1 },
@@ -204,22 +618,143 @@ function bars(players, key) {
   };
   let view = 'gen';
   const pState = { key: 'pts', dir: -1 };
+  function renderPlayers() {
+    const q = $('#q').value.trim().toLowerCase();
+    table($('#players'), VIEWS[view].cols, players.filter(inTeam).filter(p => !q || String(p.name).toLowerCase().includes(q)), pState,
+      { rowKey: p => p.id, onRow: id => openPlayer(byId.get(id)) });
+  }
+  seg($('#seg'), v => { view = v; pState.key = VIEWS[v].sort; pState.dir = -1; renderPlayers(); });
 
-  const render = () => {
-    const team = $('#teamFilter').value, q = $('#q').value.trim().toLowerCase();
-    const byTeam = players.filter(p => !team || key(p) === team);
-    bars(byTeam, $('#metric').value);
-    table($('#players'), VIEWS[view].cols, byTeam.filter(p => !q || String(p.name).toLowerCase().includes(q)), pState);
-  };
-  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
-    view = b.dataset.v; pState.key = VIEWS[view].sort; pState.dir = -1;
-    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    render();
+  // ---- Harta (scatter)
+  const W = 720, H = 420, M = { l: 52, r: 18, t: 16, b: 46 };
+  const svg = $('#scatter'), tip = $('#tip');
+  const maxG = Math.max(1, ...players.map(p => p.games ?? 0));
+  const circles = new Map();
+  svg.innerHTML = '<g id="axes"></g><g id="dots"></g><g id="labs"></g>';
+  players.forEach(p => {
+    const c = document.createElementNS(SVGNS, 'circle');
+    c.setAttribute('r', (4 + (p.games ?? 0) / maxG * 6).toFixed(1));
+    c.setAttribute('fill', tcolor(key(p)));
+    c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button'); c.setAttribute('aria-label', p.name + ', ' + p.team);
+    c.dataset.id = p.id;
+    svg.querySelector('#dots').append(c);
+    circles.set(p.id, c);
   });
-  $('#teamFilter').onchange = render;
-  $('#metric').onchange = render;
-  $('#q').oninput = render;
-  render();
+  const niceStep = r => { const e = Math.pow(10, Math.floor(Math.log10(r))), f = r / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; };
+  const short = n => { const parts = String(n).split(' ').filter(w => !/^(jr|sr|ii|iii|iv)\.?$/i.test(w)); return parts.length > 1 ? parts[0][0] + '. ' + parts[parts.length - 1] : parts[0]; };
+  const meta = k => SCAT.find(m => m.key === k);
+  const fmtV = (k, v) => meta(k).pct ? v.toFixed(1) + '%' : v.toFixed(1);
+
+  function updateScatter() {
+    const kx = $('#sx').value, ky = $('#sy').value;
+    const pool = players.filter(p => p[kx] !== null && p[ky] !== null);
+    const axis = vals => { const mx = Math.max(...vals, 0) || 1, st = niceStep(mx / 5); return { max: Math.ceil(mx / st) * st, st }; };
+    const ax = axis(pool.map(p => p[kx])), ay = axis(pool.map(p => p[ky]));
+    const X = v => M.l + v / ax.max * (W - M.l - M.r), Y = v => H - M.b - v / ay.max * (H - M.t - M.b);
+    let g = '';
+    for (let v = 0; v <= ay.max + 1e-9; v += ay.st) g += `<line class="g" x1="${M.l}" x2="${W - M.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${M.l - 8}" y="${Y(v) + 4}" text-anchor="end">${+v.toFixed(2)}</text>`;
+    for (let v = 0; v <= ax.max + 1e-9; v += ax.st) g += `<line class="g" x1="${X(v)}" x2="${X(v)}" y1="${M.t}" y2="${H - M.b}"/><text class="tk" x="${X(v)}" y="${H - M.b + 18}" text-anchor="middle">${+v.toFixed(2)}</text>`;
+    const mean = k => pool.reduce((s, p) => s + p[k], 0) / (pool.length || 1);
+    if (pool.length) {
+      const mx = X(mean(kx)), my = Y(mean(ky));
+      g += `<line class="avg" x1="${mx}" x2="${mx}" y1="${M.t}" y2="${H - M.b}"/><line class="avg" x1="${M.l}" x2="${W - M.r}" y1="${my}" y2="${my}"/>`;
+      g += `<text class="avt" x="${mx + 5}" y="${M.t + 11}">media ${fmtV(kx, mean(kx))}</text><text class="avt" x="${W - M.r - 4}" y="${my - 5}" text-anchor="end">media ${fmtV(ky, mean(ky))}</text>`;
+    }
+    g += `<text class="ax" x="${(M.l + W - M.r) / 2}" y="${H - 8}" text-anchor="middle">${esc(meta(kx).label)}</text>`;
+    g += `<text class="ax" transform="translate(14 ${(M.t + H - M.b) / 2}) rotate(-90)" text-anchor="middle">${esc(meta(ky).label)}</text>`;
+    svg.querySelector('#axes').innerHTML = g;
+
+    const poolSet = new Set(pool.map(p => p.id));
+    players.forEach(p => {
+      const c = circles.get(p.id);
+      if (!poolSet.has(p.id)) { c.style.display = 'none'; return; }
+      c.style.display = '';
+      c.style.cx = X(p[kx]) + 'px'; c.style.cy = Y(p[ky]) + 'px';
+      c.classList.toggle('dim', !inTeam(p));
+    });
+    const cand = pool.filter(inTeam).map(p => ({ p, s: p[kx] / ax.max + p[ky] / ay.max })).sort((a, b) => b.s - a.s).slice(0, 4);
+    svg.querySelector('#labs').innerHTML = cand.map(({ p }) => {
+      const x = X(p[kx]), left = x > W * .75;
+      return `<text class="lb" x="${left ? x - 11 : x + 11}" y="${Y(p[ky]) + 4}" text-anchor="${left ? 'end' : 'start'}">${esc(short(p.name))}</text>`;
+    }).join('');
+  }
+  $('#sx').onchange = $('#sy').onchange = () => { svg.classList.remove('boot'); updateScatter(); };
+
+  const plot = $('#plot');
+  const showTip = c => {
+    const p = byId.get(c.dataset.id), kx = $('#sx').value, ky = $('#sy').value, r = c.getBoundingClientRect(), pr = plot.getBoundingClientRect();
+    tip.innerHTML = `<b>${esc(p.name)}</b><span>${esc(p.team)}</span><br>${esc(meta(kx).label)}: ${fmtV(kx, p[kx])}<br>${esc(meta(ky).label)}: ${fmtV(ky, p[ky])}<br><span>${p.games ?? '–'} meciuri</span>`;
+    const w = tip.offsetWidth;
+    let left = r.left - pr.left + r.width / 2 - w / 2;
+    left = Math.max(6, Math.min(left, pr.width - w - 6));
+    tip.style.left = left + 'px';
+    const top = r.top - pr.top - tip.offsetHeight - 10;
+    tip.style.top = (top < 4 ? r.bottom - pr.top + 10 : top) + 'px';
+    tip.classList.add('on');
+    c.parentNode.append(c);
+  };
+  svg.addEventListener('pointerover', e => { const c = e.target.closest('circle'); if (c) showTip(c); });
+  svg.addEventListener('focusin', e => { const c = e.target.closest('circle'); if (c) showTip(c); });
+  svg.addEventListener('pointerout', e => { if (e.target.closest('circle')) tip.classList.remove('on'); });
+  svg.addEventListener('focusout', () => tip.classList.remove('on'));
+  svg.addEventListener('click', e => { const c = e.target.closest('circle'); if (c) openPlayer(byId.get(c.dataset.id)); });
+  svg.addEventListener('keydown', e => { const c = e.target.closest('circle'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPlayer(byId.get(c.dataset.id)); } });
+
+  // ---- Fișa jucătorului, cu comparație
+  const dlg = $('#dlg');
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  const avg = k => { const v = players.map(p => p[k]).filter(x => x !== null); return v.reduce((a, b) => a + b, 0) / (v.length || 1); };
+  const lmax = k => Math.max(...players.map(p => p[k] ?? 0), 1);
+  const C = 2 * Math.PI * 38;
+  const ring = (pctv, label, made, att, color, other) => `<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="38"/><circle class="pg" cx="50" cy="50" r="38" stroke="${color}" stroke-dasharray="0 ${C}" data-to="${pctv === null ? 0 : pctv / 100 * C}"/></svg><div><strong>${pctv === null ? '–' : pctv.toFixed(1) + '%'}</strong><span>${label}<br>${other !== undefined ? `Celălalt jucător: ${other === null ? '–' : other.toFixed(1) + '%'}` : (made === null || att === null ? '' : `${made.toFixed(1)} din ${att.toFixed(1)} pe meci`)}</span></div></div>`;
+  const sortedNames = [...players].sort((a, b) => String(a.name).localeCompare(String(b.name), 'ro'));
+
+  function openPlayer(p, q) {
+    if (!p) return;
+    const rows = METRICS.map(m => {
+      const v = p[m.key], w = q ? q[m.key] : null;
+      const have = players.filter(x => x[m.key] !== null);
+      const rank = v === null ? null : have.filter(x => x[m.key] > v).length + 1;
+      const mx = lmax(m.key);
+      return `<div class="stat"><span class="l">${esc(m.label)}${rank && !q ? `<em>locul ${rank} din ${have.length}</em>` : ''}</span>
+        <span class="b ${q ? 'dual' : ''}"><i data-w="${v === null ? 0 : v / mx * 100}" style="width:0"></i>${q ? `<i class="two" data-w="${w === null ? 0 : w / mx * 100}" style="width:0"></i>` : ''}<u style="left:${avg(m.key) / mx * 100}%"></u></span>
+        <strong>${f1(v)}${q ? `<s>${f1(w)}</s>` : ''}</strong></div>`;
+    }).join('');
+    dlg.innerHTML = `<div class="card-top"><button class="x" type="button" aria-label="Închide" id="xclose">×</button><div class="row">${avatar(p)}<div><h3>${esc(p.name)}</h3><p><span class="dot" style="background:${tcolor(key(p))}"></span>${esc(p.team)}, ${p.games ?? '–'} meciuri</p></div></div></div>
+      <div class="card-body">
+        <div class="cmp"><label for="cmp">Compară cu</label><select id="cmp"><option value="">Niciun jucător</option>${sortedNames.filter(x => x.id !== p.id).map(x => `<option value="${esc(x.id)}" ${q && q.id === x.id ? 'selected' : ''}>${esc(x.name)} (${esc(shortTeam(x.team))})</option>`).join('')}</select></div>
+        ${q ? `<p style="margin:0 0 10px"><strong style="color:var(--paint)">${esc(short(p.name))}</strong> în albastru, <strong style="color:var(--ball)">${esc(short(q.name))}</strong> în portocaliu.</p>` : ''}
+        <div class="rings">${ring(p.three_pct, 'Aruncări de 3 puncte', p.three_made, p.three_att, 'var(--paint)', q ? q.three_pct : undefined)}${ring(p.ft_pct, 'Aruncări libere', p.ft_made, p.ft_att, 'var(--maple-deep)', q ? q.ft_pct : undefined)}</div>${rows}
+        <p class="note2"><u></u> Media tuturor jucătorilor din ligă</p></div>`;
+    $('#xclose').onclick = () => dlg.close();
+    $('#cmp').onchange = e => openPlayer(p, byId.get(e.target.value));
+    if (!dlg.open) dlg.showModal();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      dlg.querySelectorAll('.pg').forEach(c => c.setAttribute('stroke-dasharray', `${c.dataset.to} ${C}`));
+      dlg.querySelectorAll('.b i').forEach(i => i.style.width = i.dataset.w + '%');
+    }));
+  }
+
+  // ---- Navigare: progres la derulare și secțiunea curentă
+  const links = $$('.nav a'), secs = links.map(a => $(a.getAttribute('href')));
+  const onScroll = () => {
+    const h = document.documentElement;
+    $('#prog').style.setProperty('--s', Math.min(1, scrollY / Math.max(1, h.scrollHeight - innerHeight)));
+    let cur = -1;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = i; });
+    links.forEach((a, i) => a.setAttribute('aria-current', i === cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // ---- Legături între controale
+  $('#teamFilter').onchange = e => setTeam(e.target.value, false);
+  $('#metric').onchange = renderBars;
+  $('#q').oninput = renderPlayers;
+  addEventListener('resize', () => segMovers.forEach(f => f()));
+
+  renderTeams(); renderBars(); renderPlayers(); updateScatter(); renderLegend(); renderChip(); onScroll();
+  requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.remove('boot')));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => segMovers.forEach(f => f()));
 })();
 </script>
 </body>
