@@ -41,4 +41,4 @@ Proiect pentru cursul Python 101, realizat de Cotet Daniel Mihai si Serban Matei
 | `main.py` | (de completat) |  |
 | `web/index.html` | Este dashboard-ul generat AI pentru afisarea coerenta a informatiilor intr-o pagina web |  |
 | `data/data.json` | (de completat) | generat automat |
-| `data/raw/` | Este folder-ul cache generat automat de catre client.py ce contine datele in format "raw" provenite de la endpoint-ul BasketHotel | generat automat, nu e pe Git |
+| `data/raw/` | Este folderul cache generat automat de catre client.py ce contine datele in format "raw" provenite de la endpoint-ul BasketHotel | generat automat, nu e pe Git |
