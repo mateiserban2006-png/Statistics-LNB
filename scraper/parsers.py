@@ -160,17 +160,25 @@ def parse_player_stats(text):
 	return players
 
 
-def percentage(made, attempted):
+def percentage(made, attempted, games):
 	"""O functie care calculeaza procentajul pt aruncarile reusite"""
 	# verifica daca lipsesc valori
-	if made is None or attempted is None or attempted == 0:
+	if made is None or attempted is None or games is None:
 		return None
-	else:
-		return round(made / attempted * 100, 1)
+
+	# face totalul pe sezon
+	total_made = round(made * games)
+	total_attempted = round(attempted * games)
+
+	# verifica daca e 0
+	if total_attempted == 0:
+		return None
+	
+	return round(total_made / total_attempted * 100, 1)
 
 
 def merge_players(stats):
-	"""Creeaza un dictionar pt statistici"""
+	"""Creeaza o lista in care lipeste statistici"""
 	# face un dictionar pt fiecare jucator
 	players = {}
 	for stat, rows in stats.items():
@@ -184,15 +192,15 @@ def merge_players(stats):
 			# adauga valoarea pt jucator
 			players[player_id][stat] = row["value"]
 
-	# completeaza categoriile care lipsesc
+	# completeaza categoriile care lipsesc si pune 0 la ele
 	for player in players.values():
 		for category in stats:
 			if category not in player:
-				player[category] = None
+				player[category] = 0
 
 		# calculeaza procentele pt aruncarile de 3p si freethrows
-		player["three_pct"] = percentage(player.get("three_made"), player.get("three_att"))
-		player["ft_pct"] = percentage(player.get("ft_made"), player.get("ft_att"))
+		player["three_pct"] = percentage(player.get("three_made"), player.get("three_att"), player["games"])
+		player["ft_pct"] = percentage(player.get("ft_made"), player.get("ft_att"), player["games"])
 
 	# returneaza lista de jucatori
 	return list(players.values())

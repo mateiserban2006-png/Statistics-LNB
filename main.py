@@ -1,7 +1,8 @@
 import os
+import shutil
 
 # constante si functii din alte fisiere
-from config import STAT_CATEGORIES, DATA_DIR, TEAM_FIELDS, PLAYER_FIELDS
+from config import STAT_CATEGORIES, DATA_DIR, TEAM_FIELDS, PLAYER_FIELDS, RAW_DIR
 from scraper.client import Client, FetchError
 from scraper.parsers import parse_standings, parse_player_stats, merge_players
 from storage import save_csv, save_json
@@ -59,6 +60,9 @@ def get_players(client):
 
 def main():
 	"""Main"""
+	# sterge vechile date ca sa poata sa le ia pe alea noi
+	shutil.rmtree(RAW_DIR, ignore_errors=True)
+
 	client = Client()
 
 	try:
@@ -72,11 +76,11 @@ def main():
 
 	# salveaza datele
 	save_csv(teams, os.path.join(DATA_DIR, "teams.csv"), TEAM_FIELDS)
-	save_csv(players,os.path.join(DATA_DIR, "players.csv"), PLAYER_FIELDS)
+	save_csv(players, os.path.join(DATA_DIR, "players.csv"), PLAYER_FIELDS)
 	save_json(teams, players, os.path.join(DATA_DIR, "data.json"))
 
 	# da un print la un msj sa vada ca merge, de debug 
-	print("Echipe: ", len(teams), "| Jucatori: ", len(players))
+	print("Echipe:", len(teams), "| Jucatori:", len(players))
 
 
 # apeleaza mainul

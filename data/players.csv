@@ -1,148 +1,148 @@
 id,name,team,team_id,games,pts,reb,ast,stl,blk,three_made,three_att,three_pct,ft_made,ft_att,ft_pct
-6976279,Michael Anthony Randolph Jr,CSU Sibiu,21663,9,25.56,3.0,3.89,2.44,0.11,0.78,3.0,26.0,7.0,9.33,75.0
+6976279,Michael Anthony Randolph Jr,CSU Sibiu,21663,9,25.56,3.0,3.89,2.44,0.11,0.78,3.0,25.9,7.0,9.33,75.0
 7095144,Fousseyni Traore,CSU Sibiu,21663,9,21.44,11.89,1.44,0.67,0.22,0.89,2.78,32.0,4.78,5.67,84.3
-7103664,Harrison Thomas Cleary,CS Rapid Bucuresti,21850,7,20.43,2.57,4.71,2.14,0.14,1.71,5.43,31.5,3.86,4.43,87.1
+7103664,Harrison Thomas Cleary,CS Rapid Bucuresti,21850,7,20.43,2.57,4.71,2.14,0.14,1.71,5.43,31.6,3.86,4.43,87.1
 7095185,Ronald Amon Polite III,SCM Universitatea Craiova,21670,7,20.29,3.86,6.71,0.71,0.29,1.43,3.29,43.5,4.57,5.86,78.0
-7091565,David Opowu Ejah,CSM Targu Mures,4681001,8,19.88,8.67,1.67,1.11,1.0,2.0,3.78,52.9,3.89,4.44,87.6
-7091312,Michael Okauru,CSM Corona Brasov,4760110,7,19.71,3.88,2.75,0.88,0.38,2.38,4.75,50.1,3.13,4.5,69.6
-7091310,Dwon Terrell Odom,Steaua Bucuresti,206953,9,18.67,5.33,5.22,1.44,0.67,0.67,2.44,27.5,2.44,2.67,91.4
+7091565,David Opowu Ejah,CSM Targu Mures,4681001,9,19.22,8.67,1.67,1.11,1.0,2.0,3.78,52.9,3.89,4.44,87.5
+7091310,Dwon Terrell Odom,Steaua Bucuresti,206953,9,18.67,5.33,5.22,1.44,0.67,0.67,2.44,27.3,2.44,2.67,91.7
 7024113,Donovan Richard Ivory,CS Valcea 1924 Ramnicu Valcea,4760111,9,18.56,6.0,1.89,2.0,0.11,2.0,5.0,40.0,5.0,5.78,86.5
-7091567,Elijah Jahi Miller,CSM Targu Mures,4681001,8,18.38,3.44,7.56,1.56,,1.44,4.22,34.1,3.33,3.67,90.7
-5243537,Nikola Jevtovic,CS Rapid Bucuresti,21850,9,17.33,7.0,1.67,0.33,0.78,0.44,1.11,39.6,4.0,5.78,69.2
-7095137,Darryl Latrell Morsell,FC Arges Pitesti,21677,8,17.13,5.22,2.89,0.78,0.78,1.33,4.78,27.8,3.11,4.0,77.8
-5408493,David Ioan Rasoga,CSM Petrolul BBA Ploiesti,4627917,9,16.89,3.22,3.78,1.44,,1.11,3.78,29.4,4.89,5.67,86.2
-7095161,Damion James Rosser,CSO Voluntari,4658613,9,16.56,2.78,2.44,1.56,0.33,0.89,3.0,29.7,3.0,3.89,77.1
-7091322,Zavian Xavier Mc Lean,CSM Corona Brasov,4760110,7,16.29,3.63,3.13,1.25,0.13,0.63,2.88,21.9,3.38,4.75,71.2
-7095139,Joshua Lewis Price,FC Arges Pitesti,21677,7,16.14,6.14,1.71,0.57,1.29,1.29,4.14,31.2,2.57,3.43,74.9
-7091309,Micah Montrae Thomas,Steaua Bucuresti,206953,9,16.11,2.0,2.89,0.56,,1.56,4.44,35.1,2.56,2.89,88.6
-7091542,Nicholas Chapman Lynch,CSM Petrolul BBA Ploiesti,4627917,9,16.11,6.44,0.56,0.33,,,,,4.33,5.22,83.0
-6393643,Vlad Razvan Nistor,SCM Universitatea Craiova,21670,7,15.71,2.29,2.86,0.43,,2.71,5.43,49.9,2.14,2.86,74.8
-7091515,Skyler Tyrone Flatten,CS SCM Politehnica Timisoara,4680977,9,15.33,3.33,2.44,0.67,0.11,2.0,6.0,33.3,5.56,6.67,83.4
-7095167,Quincy Guerrier,CSM CSU Raiffeisen Oradea,21665,8,15.25,6.88,0.63,0.5,0.63,1.25,3.25,38.5,2.0,2.88,69.4
-7091571,Matthew Dominique Johnson II,CSM Galati,4705489,9,15.22,2.22,2.11,0.89,,1.0,3.11,32.2,3.56,4.11,86.6
-7095132,Styrmir Snaer Thrastarson,CS Rapid Bucuresti,21850,9,15.22,4.0,2.0,1.11,0.22,0.78,2.33,33.5,3.78,4.67,80.9
+7091567,Elijah Jahi Miller,CSM Targu Mures,4681001,9,18.11,3.44,7.56,1.56,0,1.44,4.22,34.2,3.33,3.67,90.9
+7091312,Michael Okauru,CSM Corona Brasov,4760110,8,17.75,3.88,2.75,0.88,0.38,2.38,4.75,50.0,3.13,4.5,69.4
+5243537,Nikola Jevtovic,CS Rapid Bucuresti,21850,9,17.33,7.0,1.67,0.33,0.78,0.44,1.11,40.0,4.0,5.78,69.2
+5408493,David Ioan Rasoga,CSM Petrolul BBA Ploiesti,4627917,9,16.89,3.22,3.78,1.44,0,1.11,3.78,29.4,4.89,5.67,86.3
+7095161,Damion James Rosser,CSO Voluntari,4658613,9,16.56,2.78,2.44,1.56,0.33,0.89,3.0,29.6,3.0,3.89,77.1
+7095139,Joshua Lewis Price,FC Arges Pitesti,21677,7,16.14,6.14,1.71,0.57,1.29,1.29,4.14,31.0,2.57,3.43,75.0
+7091309,Micah Montrae Thomas,Steaua Bucuresti,206953,9,16.11,2.0,2.89,0.56,0,1.56,4.44,35.0,2.56,2.89,88.5
+7091542,Nicholas Chapman Lynch,CSM Petrolul BBA Ploiesti,4627917,9,16.11,6.44,0.56,0.33,0,0,0,,4.33,5.22,83.0
+7091322,Zavian Xavier Mc Lean,CSM Corona Brasov,4760110,8,16.0,3.63,3.13,1.25,0.13,0.63,2.88,21.7,3.38,4.75,71.1
+7095137,Darryl Latrell Morsell,FC Arges Pitesti,21677,9,15.78,5.22,2.89,0.78,0.78,1.33,4.78,27.9,3.11,4.0,77.8
+6393643,Vlad Razvan Nistor,SCM Universitatea Craiova,21670,7,15.71,2.29,2.86,0.43,0,2.71,5.43,50.0,2.14,2.86,75.0
+7091515,Skyler Tyrone Flatten,CS SCM Politehnica Timisoara,4680977,9,15.33,3.33,2.44,0.67,0.11,2.0,6.0,33.3,5.56,6.67,83.3
+7095167,Quincy Guerrier,CSM CSU Raiffeisen Oradea,21665,8,15.25,6.88,0.63,0.5,0.63,1.25,3.25,38.5,2.0,2.88,69.6
+7091571,Matthew Dominique Johnson II,CSM Galati,4705489,9,15.22,2.22,2.11,0.89,0,1.0,3.11,32.1,3.56,4.11,86.5
+7095132,Styrmir Snaer Thrastarson,CS Rapid Bucuresti,21850,9,15.22,4.0,2.0,1.11,0.22,0.78,2.33,33.3,3.78,4.67,81.0
 7095188,Demetrius Theodore Davis,SCM Universitatea Craiova,21670,7,15.14,5.14,1.86,1.0,1.14,1.43,4.43,32.3,3.43,4.86,70.6
 6855199,Lewis Markel Sullivan,CSO Voluntari,4658613,8,15.13,7.63,1.75,0.88,0.25,0.5,1.5,33.3,3.38,4.13,81.8
-6852466,Isiah Ronald Osborne,CSM Targu Mures,4681001,8,14.5,3.38,1.0,1.38,0.63,2.88,6.38,45.1,1.13,1.63,69.3
-7095176,David Christopher Nichols,CSM CSU Raiffeisen Oradea,21665,8,14.25,2.5,5.25,1.5,,1.88,5.5,34.2,0.88,1.0,88.0
-7095162,Marcus Anthony Azor,CSO Voluntari,4658613,9,14.0,3.0,4.0,2.0,0.22,1.11,2.56,43.4,1.56,2.0,78.0
-7091543,Malachi Smith,CSM Petrolul BBA Ploiesti,4627917,5,14.0,3.8,2.6,1.6,,1.2,4.0,30.0,3.6,5.0,72.0
-7095142,Jordan Michael Battle,CSU Sibiu,21663,9,13.78,2.67,2.33,1.44,,1.44,4.0,36.0,4.33,5.44,79.6
-5406065,Matei Alexandru Dorneanu,CSM Galati,4705489,9,13.67,3.22,1.22,1.33,,1.56,5.0,31.2,1.44,2.56,56.2
-6971606,Derrick Michael Marks,CS Dinamo Bucuresti,21842,8,13.63,2.88,2.25,0.88,,2.0,4.75,42.1,3.13,3.25,96.3
+6852466,Isiah Ronald Osborne,CSM Targu Mures,4681001,8,14.5,3.38,1.0,1.38,0.63,2.88,6.38,45.1,1.13,1.63,69.2
+7095176,David Christopher Nichols,CSM CSU Raiffeisen Oradea,21665,8,14.25,2.5,5.25,1.5,0,1.88,5.5,34.1,0.88,1.0,87.5
+7095162,Marcus Anthony Azor,CSO Voluntari,4658613,9,14.0,3.0,4.0,2.0,0.22,1.11,2.56,43.5,1.56,2.0,77.8
+7091543,Malachi Smith,CSM Petrolul BBA Ploiesti,4627917,5,14.0,3.8,2.6,1.6,0,1.2,4.0,30.0,3.6,5.0,72.0
+7095142,Jordan Michael Battle,CSU Sibiu,21663,9,13.78,2.67,2.33,1.44,0,1.44,4.0,36.1,4.33,5.44,79.6
+5406065,Matei Alexandru Dorneanu,CSM Galati,4705489,9,13.67,3.22,1.22,1.33,0,1.56,5.0,31.1,1.44,2.56,56.5
+6971606,Derrick Michael Marks,CS Dinamo Bucuresti,21842,8,13.63,2.88,2.25,0.88,0,2.0,4.75,42.1,3.13,3.25,96.2
 7091327,Samary Dashaun Curtis,CSM Corona Brasov,4760110,8,13.5,2.75,4.88,1.13,0.13,2.25,6.25,36.0,2.0,3.0,66.7
 6852448,Munis Mahmoud Tutu,CS Rapid Bucuresti,21850,7,13.43,3.86,9.57,1.43,0.14,1.43,5.0,28.6,2.29,3.86,59.3
-6976307,De Andre Ramon Dishman,SCM Universitatea Craiova,21670,4,13.25,6.75,2.5,0.5,0.5,,0.25,,1.75,4.0,43.8
+6976307,De Andre Ramon Dishman,SCM Universitatea Craiova,21670,4,13.25,6.75,2.5,0.5,0.5,0,0.25,0.0,1.75,4.0,43.8
 2768943,Catalin Lucian Baciu,CS SCM Politehnica Timisoara,4680977,9,13.22,3.78,1.33,0.22,1.11,0.22,0.44,50.0,2.33,3.22,72.4
-6971505,Demilade Ebose Adeyemi Adelekun,CSM Corona Brasov,4760110,9,13.11,8.56,2.56,0.78,1.0,,0.11,,1.56,3.44,45.3
-6797625,Kodi Andrew Justice,CSO Voluntari,4658613,9,13.11,2.44,2.67,0.67,0.44,2.33,6.33,36.8,1.0,1.33,75.2
-7095166,Daniel Damilola Oreoluwa Akin,CSM CSU Raiffeisen Oradea,21665,7,13.0,7.29,0.86,0.43,0.29,,0.14,,5.57,6.71,83.0
-7017562,Jonathan Christopher Stark,CS Dinamo Bucuresti,21842,7,12.71,2.14,6.14,1.57,,1.86,4.14,44.9,1.43,1.71,83.6
-7091311,Kyler Adam Filewich,Steaua Bucuresti,206953,7,12.71,10.71,3.71,0.29,0.43,,0.14,,1.29,3.43,37.6
-7095127,Anthony Daemon Roberts,CS Dinamo Bucuresti,21842,8,12.5,3.88,2.0,1.5,0.13,0.88,2.38,37.0,4.13,4.75,86.9
-7091568,Grant Phillip Sanders,CSM Galati,4705489,9,11.89,5.22,1.0,1.44,1.33,0.56,1.89,29.6,2.0,3.0,66.7
-6850166,Justin Windell Gordon,SCM Universitatea Craiova,21670,7,11.71,3.71,1.14,0.71,0.14,1.86,5.29,35.2,1.29,2.0,64.5
-7095138,Joshua Chandler Thompson,FC Arges Pitesti,21677,6,11.67,4.17,6.0,0.67,,1.5,4.17,36.0,2.83,4.17,67.9
-7095126,Damiree Joseph Burns,CS Dinamo Bucuresti,21842,8,11.63,4.38,1.75,1.13,,0.75,1.88,39.9,2.88,3.5,82.3
+6971505,Demilade Ebose Adeyemi Adelekun,CSM Corona Brasov,4760110,9,13.11,8.56,2.56,0.78,1.0,0,0.11,0.0,1.56,3.44,45.2
+6797625,Kodi Andrew Justice,CSO Voluntari,4658613,9,13.11,2.44,2.67,0.67,0.44,2.33,6.33,36.8,1.0,1.33,75.0
+7095166,Daniel Damilola Oreoluwa Akin,CSM CSU Raiffeisen Oradea,21665,7,13.0,7.29,0.86,0.43,0.29,0,0.14,0.0,5.57,6.71,83.0
+7017562,Jonathan Christopher Stark,CS Dinamo Bucuresti,21842,7,12.71,2.14,6.14,1.57,0,1.86,4.14,44.8,1.43,1.71,83.3
+7091311,Kyler Adam Filewich,Steaua Bucuresti,206953,7,12.71,10.71,3.71,0.29,0.43,0,0.14,0.0,1.29,3.43,37.5
+7095127,Anthony Daemon Roberts,CS Dinamo Bucuresti,21842,8,12.5,3.88,2.0,1.5,0.13,0.88,2.38,36.8,4.13,4.75,86.8
+7091568,Grant Phillip Sanders,CSM Galati,4705489,9,11.89,5.22,1.0,1.44,1.33,0.56,1.89,29.4,2.0,3.0,66.7
+6850166,Justin Windell Gordon,SCM Universitatea Craiova,21670,7,11.71,3.71,1.14,0.71,0.14,1.86,5.29,35.1,1.29,2.0,64.3
+7095138,Joshua Chandler Thompson,FC Arges Pitesti,21677,6,11.67,4.17,6.0,0.67,0,1.5,4.17,36.0,2.83,4.17,68.0
+7095126,Damiree Joseph Burns,CS Dinamo Bucuresti,21842,8,11.63,4.38,1.75,1.13,0,0.75,1.88,40.0,2.88,3.5,82.1
 7095158,Ibrahim Durmo,CSO Voluntari,4658613,8,11.63,7.63,2.38,0.5,0.5,0.25,1.0,25.0,3.88,5.88,66.0
-7095177,Malik James Osborne,CSM CSU Raiffeisen Oradea,21665,8,11.38,8.5,1.5,0.63,0.38,0.88,3.0,29.3,2.75,3.25,84.6
-6971609,Ousmane Drame,CS Dinamo Bucuresti,21842,8,11.38,7.75,1.5,0.88,1.25,0.38,0.75,50.7,2.5,3.38,74.0
-6968299,Collin Chase Cooper,CSM Targu Mures,4681001,9,11.22,1.67,3.67,1.44,0.11,1.67,4.11,40.6,2.44,2.89,84.4
-7097088,Siynai Tahir Chambers,CS Valcea 1924 Ramnicu Valcea,4760111,9,11.11,2.22,4.89,0.56,,1.11,6.0,18.5,2.44,3.44,70.9
-7095140,Akia Dwayne Pruitt,FC Arges Pitesti,21677,9,11.0,5.44,1.67,0.78,0.33,0.78,3.56,21.9,1.78,2.89,61.6
-7097091,Miryne Djuam Thomas,CS Valcea 1924 Ramnicu Valcea,4760111,9,11.0,6.0,2.0,1.0,0.56,0.89,2.78,32.0,2.56,3.78,67.7
-7091307,Christopher Scott Washington Jr,Steaua Bucuresti,206953,9,10.67,4.11,0.44,0.44,0.11,1.89,4.11,46.0,0.56,0.67,83.6
-6852390,Walter Junior Cabral Bueriberi,CS SCM Politehnica Timisoara,4680977,9,10.67,6.89,1.22,0.44,0.22,1.0,3.44,29.1,1.89,2.56,73.8
-7095190,Kino Mondrell Lilly Jr,SCM Universitatea Craiova,21670,7,10.57,2.71,3.43,1.0,,1.43,4.86,29.4,0.86,0.86,100.0
+7095177,Malik James Osborne,CSM CSU Raiffeisen Oradea,21665,8,11.38,8.5,1.5,0.63,0.38,0.88,3.0,29.2,2.75,3.25,84.6
+6971609,Ousmane Drame,CS Dinamo Bucuresti,21842,8,11.38,7.75,1.5,0.88,1.25,0.38,0.75,50.0,2.5,3.38,74.1
+6968299,Collin Chase Cooper,CSM Targu Mures,4681001,9,11.22,1.67,3.67,1.44,0.11,1.67,4.11,40.5,2.44,2.89,84.6
+7097088,Siynai Tahir Chambers,CS Valcea 1924 Ramnicu Valcea,4760111,9,11.11,2.22,4.89,0.56,0,1.11,6.0,18.5,2.44,3.44,71.0
+7095140,Akia Dwayne Pruitt,FC Arges Pitesti,21677,9,11.0,5.44,1.67,0.78,0.33,0.78,3.56,21.9,1.78,2.89,61.5
+7097091,Miryne Djuam Thomas,CS Valcea 1924 Ramnicu Valcea,4760111,9,11.0,6.0,2.0,1.0,0.56,0.89,2.78,32.0,2.56,3.78,67.6
+7091307,Christopher Scott Washington Jr,Steaua Bucuresti,206953,9,10.67,4.11,0.44,0.44,0.11,1.89,4.11,45.9,0.56,0.67,83.3
+6852390,Walter Junior Cabral Bueriberi,CS SCM Politehnica Timisoara,4680977,9,10.67,6.89,1.22,0.44,0.22,1.0,3.44,29.0,1.89,2.56,73.9
+7095190,Kino Mondrell Lilly Jr,SCM Universitatea Craiova,21670,7,10.57,2.71,3.43,1.0,0,1.43,4.86,29.4,0.86,0.86,100.0
 7109370,Michael Chayron Durr,SCM Universitatea Craiova,21670,4,10.5,6.25,0.5,0.25,1.25,0.75,1.25,60.0,2.75,3.25,84.6
-7091308,Claude Robinson III,Steaua Bucuresti,206953,8,10.5,6.5,1.25,0.38,0.38,1.63,5.0,32.6,1.13,1.13,100.0
-7091516,Justin Kahron Ross,CS SCM Politehnica Timisoara,4680977,5,10.4,3.4,6.2,1.6,,0.4,2.0,20.0,2.0,3.4,58.8
-7095136,Henri Mikael Verneri Kantonen,FC Arges Pitesti,21677,8,10.25,3.38,2.75,0.63,0.13,1.88,6.25,30.1,1.63,2.38,68.5
-7091328,Alden David Applewhite,CSM Corona Brasov,4760110,9,10.22,2.89,0.22,0.67,0.11,1.33,4.22,31.5,1.78,2.56,69.5
+7091308,Claude Robinson III,Steaua Bucuresti,206953,8,10.5,6.5,1.25,0.38,0.38,1.63,5.0,32.5,1.13,1.13,100.0
+7091516,Justin Kahron Ross,CS SCM Politehnica Timisoara,4680977,5,10.4,3.4,6.2,1.6,0,0.4,2.0,20.0,2.0,3.4,58.8
+7095136,Henri Mikael Verneri Kantonen,FC Arges Pitesti,21677,8,10.25,3.38,2.75,0.63,0.13,1.88,6.25,30.0,1.63,2.38,68.4
+7091328,Alden David Applewhite,CSM Corona Brasov,4760110,9,10.22,2.89,0.22,0.67,0.11,1.33,4.22,31.6,1.78,2.56,69.6
 7095173,Joshua Stephen Jefferson,CSM CSU Raiffeisen Oradea,21665,8,9.75,2.13,2.88,1.0,0.13,1.25,5.25,23.8,3.25,4.0,81.2
-7091325,Samuel Andrew Hunter,CSM Corona Brasov,4760110,9,9.56,5.0,2.11,0.78,0.56,0.89,3.44,25.9,2.67,3.22,82.9
-6976288,Trendon Jae Hankerson,CS SCM Politehnica Timisoara,4680977,9,9.56,3.56,1.78,0.56,,1.44,4.89,29.4,2.33,3.22,72.4
-1698463,Dan Lucas Tohatan,CS Valcea 1924 Ramnicu Valcea,4760111,9,9.33,2.0,2.78,0.44,0.11,0.89,3.0,29.7,2.89,3.67,78.7
-7095129,Robert Eugene Beran Jr,CS Rapid Bucuresti,21850,9,9.33,3.44,1.0,0.11,0.78,1.0,3.56,28.1,1.44,2.0,72.0
-5696155,David Andrei Patru,CSM Galati,4705489,7,9.29,1.71,3.0,1.29,,0.57,2.43,23.5,2.14,3.0,71.3
-5560301,Monyea Durrell Pratt,CSU Sibiu,21663,9,9.0,4.56,6.89,1.11,0.11,1.67,5.67,29.5,1.11,1.44,77.1
-5138105,Albert Mark Stan,Steaua Bucuresti,206953,9,9.0,2.56,0.67,0.89,0.22,0.44,1.22,36.1,1.67,2.0,83.5
-7097090,Justin Roshard Roberson,CS Valcea 1924 Ramnicu Valcea,4760111,9,8.78,1.67,1.22,1.33,0.11,0.67,2.56,26.2,1.22,1.56,78.2
-471573,Goran Martinic,CSM Targu Mures,4681001,9,8.67,1.89,1.44,0.78,,1.11,2.89,38.4,2.0,2.11,94.8
-6029907,Andreas Cristian Blidaru,FC Arges Pitesti,21677,8,8.63,1.13,2.38,0.5,0.25,1.38,3.63,38.0,0.75,1.0,75.0
-7097086,Christopher Allen Coffey,CS Valcea 1924 Ramnicu Valcea,4760111,7,8.57,5.71,1.71,1.14,0.29,0.57,2.43,23.5,1.43,2.14,66.8
-7095141,Malik Antonyo Toppin,FC Arges Pitesti,21677,9,8.56,4.0,1.67,0.56,1.22,0.44,0.78,56.4,0.33,0.44,75.0
-4997329,Mihai Nicolae Carcoana,CSM Targu Mures,4681001,8,8.13,4.88,0.75,0.38,2.25,0.38,1.63,23.3,1.5,1.63,92.0
-7095128,Rostyslav Novitskyi,CS Dinamo Bucuresti,21842,8,8.13,3.5,0.25,0.63,1.13,,0.25,,1.88,2.63,71.5
-118978,Rares Cristian Uta,CS Valcea 1924 Ramnicu Valcea,4760111,8,7.88,5.0,0.63,,0.38,,0.13,,1.13,2.13,53.1
-7099262,Samuel Eddie Towns II,CSU Sibiu,21663,8,7.75,3.88,1.0,0.5,0.25,0.88,2.5,35.2,0.88,1.13,77.9
-7095131,Dylan Patrick Painter,CS Rapid Bucuresti,21850,9,7.67,4.44,0.67,0.33,0.22,,,,2.56,3.33,76.9
+7091325,Samuel Andrew Hunter,CSM Corona Brasov,4760110,9,9.56,5.0,2.11,0.78,0.56,0.89,3.44,25.8,2.67,3.22,82.8
+6976288,Trendon Jae Hankerson,CS SCM Politehnica Timisoara,4680977,9,9.56,3.56,1.78,0.56,0,1.44,4.89,29.5,2.33,3.22,72.4
+1698463,Dan Lucas Tohatan,CS Valcea 1924 Ramnicu Valcea,4760111,9,9.33,2.0,2.78,0.44,0.11,0.89,3.0,29.6,2.89,3.67,78.8
+7095129,Robert Eugene Beran Jr,CS Rapid Bucuresti,21850,9,9.33,3.44,1.0,0.11,0.78,1.0,3.56,28.1,1.44,2.0,72.2
+5696155,David Andrei Patru,CSM Galati,4705489,7,9.29,1.71,3.0,1.29,0,0.57,2.43,23.5,2.14,3.0,71.4
+5560301,Monyea Durrell Pratt,CSU Sibiu,21663,9,9.0,4.56,6.89,1.11,0.11,1.67,5.67,29.4,1.11,1.44,76.9
+5138105,Albert Mark Stan,Steaua Bucuresti,206953,9,9.0,2.56,0.67,0.89,0.22,0.44,1.22,36.4,1.67,2.0,83.3
+7097090,Justin Roshard Roberson,CS Valcea 1924 Ramnicu Valcea,4760111,9,8.78,1.67,1.22,1.33,0.11,0.67,2.56,26.1,1.22,1.56,78.6
+471573,Goran Martinic,CSM Targu Mures,4681001,9,8.67,1.89,1.44,0.78,0,1.11,2.89,38.5,2.0,2.11,94.7
+6029907,Andreas Cristian Blidaru,FC Arges Pitesti,21677,8,8.63,1.13,2.38,0.5,0.25,1.38,3.63,37.9,0.75,1.0,75.0
+7097086,Christopher Allen Coffey,CS Valcea 1924 Ramnicu Valcea,4760111,7,8.57,5.71,1.71,1.14,0.29,0.57,2.43,23.5,1.43,2.14,66.7
+7095141,Malik Antonyo Toppin,FC Arges Pitesti,21677,9,8.56,4.0,1.67,0.56,1.22,0.44,0.78,57.1,0.33,0.44,75.0
+4997329,Mihai Nicolae Carcoana,CSM Targu Mures,4681001,8,8.13,4.88,0.75,0.38,2.25,0.38,1.63,23.1,1.5,1.63,92.3
+7095128,Rostyslav Novitskyi,CS Dinamo Bucuresti,21842,8,8.13,3.5,0.25,0.63,1.13,0,0.25,0.0,1.88,2.63,71.4
+118978,Rares Cristian Uta,CS Valcea 1924 Ramnicu Valcea,4760111,8,7.88,5.0,0.63,0,0.38,0,0.13,0.0,1.13,2.13,52.9
+7099262,Samuel Eddie Towns II,CSU Sibiu,21663,8,7.75,3.88,1.0,0.5,0.25,0.88,2.5,35.0,0.88,1.13,77.8
+7095131,Dylan Patrick Painter,CS Rapid Bucuresti,21850,9,7.67,4.44,0.67,0.33,0.22,0,0,,2.56,3.33,76.7
 5634247,Kristopher Jameil Richard,CSM CSU Raiffeisen Oradea,21665,8,7.63,2.75,3.88,0.88,0.13,0.75,4.0,18.8,1.38,1.38,100.0
-5138079,Stefan Iulian Grasu,CS Dinamo Bucuresti,21842,8,7.5,3.13,0.63,0.5,0.38,0.75,2.38,31.5,1.0,1.13,88.5
-7095170,Bodie Daniel Hume,CSM CSU Raiffeisen Oradea,21665,8,7.5,3.0,1.0,1.0,0.75,1.38,4.25,32.5,0.88,1.75,50.3
-6329107,George Cristian Angelian,CSM Petrolul BBA Ploiesti,4627917,8,7.5,3.5,1.13,0.63,0.5,0.25,1.25,20.0,1.75,2.38,73.5
-7095154,Allen David Mukeba Kasanda,CSO Voluntari,4658613,8,7.38,6.13,1.75,1.0,1.0,,0.25,,1.63,1.88,86.7
-6044053,Ferenc Koppany Major,CSM Galati,4705489,9,7.11,1.56,1.0,0.78,0.33,1.0,2.44,41.0,1.67,2.56,65.2
-6679305,David Fometescu,CSM Petrolul BBA Ploiesti,4627917,9,7.11,3.0,2.44,1.22,0.11,0.67,2.22,30.2,2.67,3.11,85.9
-7091514,Njegos Sikiras,CS SCM Politehnica Timisoara,4680977,9,6.78,4.44,0.67,0.44,0.56,0.22,1.56,14.1,0.78,1.33,58.6
-117667,Alin Dragos Andries,CSM Galati,4705489,8,6.63,3.13,1.38,0.38,,1.13,3.25,34.8,0.5,1.0,50.0
-5405973,Tudor Stefan Somacescu,CSO Voluntari,4658613,7,6.57,1.29,2.43,1.0,0.14,0.71,2.0,35.5,1.29,1.71,75.4
-7091566,Dean Marshall Keeler,CSM Targu Mures,4681001,9,6.56,3.89,0.44,0.44,0.56,,,,0.78,1.0,78.0
-116450,Alexandru Lucian Olah,CSO Voluntari,4658613,6,6.5,2.83,1.0,0.5,0.5,0.67,1.67,40.1,1.17,1.5,78.0
-7091574,Anthony William Crump,CSM Galati,4705489,9,6.44,5.67,1.56,0.78,0.67,,0.11,,1.56,3.11,50.2
-6855550,Nicolas Vincent Vanel,FC Arges Pitesti,21677,7,6.29,5.43,1.0,1.14,0.14,0.86,2.14,40.2,1.14,2.29,49.8
-5791829,David Antonescu,CSM Corona Brasov,4760110,9,6.22,2.78,0.67,0.78,0.11,1.0,2.78,36.0,0.33,0.67,49.3
-5408709,Iannis Alexandru Paduraru,CSM Galati,4705489,8,5.88,1.63,0.38,0.5,0.13,0.38,1.63,23.3,1.25,1.38,90.6
-5141345,Eduard Roschnafsky,CSU Sibiu,21663,5,5.8,1.4,0.8,,0.4,1.4,2.8,50.0,0.8,1.6,50.0
-117324,Nandor Levente Kuti,CS Dinamo Bucuresti,21842,8,5.75,3.75,2.75,1.0,,0.63,2.38,26.5,0.38,0.38,100.0
-1699373,Mihai Marius Maciuca,CS Rapid Bucuresti,21850,9,5.67,1.89,0.78,0.78,,1.11,3.44,32.3,0.33,0.33,100.0
-119022,Amedeo Casale,CS Valcea 1924 Ramnicu Valcea,4760111,9,5.44,2.0,0.78,0.44,,0.22,1.33,16.5,0.33,0.44,75.0
-7097087,Wesley Jamal Gordon,CS Valcea 1924 Ramnicu Valcea,4760111,9,5.0,6.78,1.22,1.0,1.67,,,,0.33,1.22,27.0
-6332703,Luca Stefan Carstea,CSM Galati,4705489,9,4.89,2.78,0.78,0.33,,1.0,2.67,37.5,0.33,0.67,49.3
-5029815,Kentwan Kenneth Smith,CS SCM Politehnica Timisoara,4680977,8,4.63,3.0,0.5,0.25,0.75,0.63,1.63,38.7,,,
-7091569,Wesley Joseph Peterson Jr,CSM Galati,4705489,9,4.56,1.11,0.89,0.44,0.11,0.33,1.11,29.7,1.33,1.67,79.6
-116527,Vlad Ioan Corpodean,CSM Targu Mures,4681001,9,4.56,2.78,0.56,0.44,,1.33,3.0,44.3,0.11,0.11,100.0
-4712951,Andrei Calenic,CSM Petrolul BBA Ploiesti,4627917,9,4.44,3.89,0.11,,,0.22,1.67,13.2,0.89,1.22,73.0
-119088,Ionut Dragos Berceanu,Steaua Bucuresti,206953,8,4.25,1.25,0.13,0.25,0.13,,,,0.5,0.88,56.8
-119039,Radu Marian Virna,CS Dinamo Bucuresti,21842,8,4.25,2.63,0.75,0.5,,0.5,1.5,33.3,0.75,1.5,50.0
-6029943,Stefan Ionescu,Steaua Bucuresti,206953,9,4.22,1.78,0.22,0.33,,0.33,1.22,27.0,0.56,0.89,62.9
-6376327,Anastasios Zetos,Steaua Bucuresti,206953,9,4.22,2.56,0.67,0.44,,0.56,2.11,26.5,0.78,1.11,70.3
-4880651,Luca Nastrut,CSM CSU Raiffeisen Oradea,21665,7,4.14,0.71,0.57,0.29,,0.14,1.43,9.8,2.29,2.71,84.5
-4708851,Aurelian Gavriloaia,CSU Sibiu,21663,5,4.0,2.0,0.4,0.6,,,0.4,,0.4,1.2,33.3
-115842,Bogdan Tibirna,SCM Universitatea Craiova,21670,6,4.0,1.5,0.83,,0.17,0.67,1.17,57.3,0.67,1.0,67.0
-6328865,David Adrian Fintina,CSU Sibiu,21663,9,3.78,0.67,0.44,0.44,,1.0,1.56,64.1,0.33,0.44,75.0
-7095145,Ismael Adnan Noah Plet,CSU Sibiu,21663,6,3.67,2.5,0.5,0.5,,,0.17,,1.0,1.83,54.6
+5138079,Stefan Iulian Grasu,CS Dinamo Bucuresti,21842,8,7.5,3.13,0.63,0.5,0.38,0.75,2.38,31.6,1.0,1.13,88.9
+7095170,Bodie Daniel Hume,CSM CSU Raiffeisen Oradea,21665,8,7.5,3.0,1.0,1.0,0.75,1.38,4.25,32.4,0.88,1.75,50.0
+6329107,George Cristian Angelian,CSM Petrolul BBA Ploiesti,4627917,8,7.5,3.5,1.13,0.63,0.5,0.25,1.25,20.0,1.75,2.38,73.7
+7095154,Allen David Mukeba Kasanda,CSO Voluntari,4658613,8,7.38,6.13,1.75,1.0,1.0,0,0.25,0.0,1.63,1.88,86.7
+6044053,Ferenc Koppany Major,CSM Galati,4705489,9,7.11,1.56,1.0,0.78,0.33,1.0,2.44,40.9,1.67,2.56,65.2
+6679305,David Fometescu,CSM Petrolul BBA Ploiesti,4627917,9,7.11,3.0,2.44,1.22,0.11,0.67,2.22,30.0,2.67,3.11,85.7
+7091514,Njegos Sikiras,CS SCM Politehnica Timisoara,4680977,9,6.78,4.44,0.67,0.44,0.56,0.22,1.56,14.3,0.78,1.33,58.3
+117667,Alin Dragos Andries,CSM Galati,4705489,8,6.63,3.13,1.38,0.38,0,1.13,3.25,34.6,0.5,1.0,50.0
+5405973,Tudor Stefan Somacescu,CSO Voluntari,4658613,7,6.57,1.29,2.43,1.0,0.14,0.71,2.0,35.7,1.29,1.71,75.0
+7091566,Dean Marshall Keeler,CSM Targu Mures,4681001,9,6.56,3.89,0.44,0.44,0.56,0,0,,0.78,1.0,77.8
+116450,Alexandru Lucian Olah,CSO Voluntari,4658613,6,6.5,2.83,1.0,0.5,0.5,0.67,1.67,40.0,1.17,1.5,77.8
+7091574,Anthony William Crump,CSM Galati,4705489,9,6.44,5.67,1.56,0.78,0.67,0,0.11,0.0,1.56,3.11,50.0
+6855550,Nicolas Vincent Vanel,FC Arges Pitesti,21677,7,6.29,5.43,1.0,1.14,0.14,0.86,2.14,40.0,1.14,2.29,50.0
+5791829,David Antonescu,CSM Corona Brasov,4760110,9,6.22,2.78,0.67,0.78,0.11,1.0,2.78,36.0,0.33,0.67,50.0
+5408709,Iannis Alexandru Paduraru,CSM Galati,4705489,8,5.88,1.63,0.38,0.5,0.13,0.38,1.63,23.1,1.25,1.38,90.9
+5141345,Eduard Roschnafsky,CSU Sibiu,21663,5,5.8,1.4,0.8,0,0.4,1.4,2.8,50.0,0.8,1.6,50.0
+117324,Nandor Levente Kuti,CS Dinamo Bucuresti,21842,8,5.75,3.75,2.75,1.0,0,0.63,2.38,26.3,0.38,0.38,100.0
+1699373,Mihai Marius Maciuca,CS Rapid Bucuresti,21850,9,5.67,1.89,0.78,0.78,0,1.11,3.44,32.3,0.33,0.33,100.0
+119022,Amedeo Casale,CS Valcea 1924 Ramnicu Valcea,4760111,9,5.44,2.0,0.78,0.44,0,0.22,1.33,16.7,0.33,0.44,75.0
+7097087,Wesley Jamal Gordon,CS Valcea 1924 Ramnicu Valcea,4760111,9,5.0,6.78,1.22,1.0,1.67,0,0,,0.33,1.22,27.3
+6332703,Luca Stefan Carstea,CSM Galati,4705489,9,4.89,2.78,0.78,0.33,0,1.0,2.67,37.5,0.33,0.67,50.0
+5029815,Kentwan Kenneth Smith,CS SCM Politehnica Timisoara,4680977,8,4.63,3.0,0.5,0.25,0.75,0.63,1.63,38.5,0,0,
+7091569,Wesley Joseph Peterson Jr,CSM Galati,4705489,9,4.56,1.11,0.89,0.44,0.11,0.33,1.11,30.0,1.33,1.67,80.0
+116527,Vlad Ioan Corpodean,CSM Targu Mures,4681001,9,4.56,2.78,0.56,0.44,0,1.33,3.0,44.4,0.11,0.11,100.0
+4712951,Andrei Calenic,CSM Petrolul BBA Ploiesti,4627917,9,4.44,3.89,0.11,0,0,0.22,1.67,13.3,0.89,1.22,72.7
+119088,Ionut Dragos Berceanu,Steaua Bucuresti,206953,8,4.25,1.25,0.13,0.25,0.13,0,0,,0.5,0.88,57.1
+119039,Radu Marian Virna,CS Dinamo Bucuresti,21842,8,4.25,2.63,0.75,0.5,0,0.5,1.5,33.3,0.75,1.5,50.0
+6029943,Stefan Ionescu,Steaua Bucuresti,206953,9,4.22,1.78,0.22,0.33,0,0.33,1.22,27.3,0.56,0.89,62.5
+6376327,Anastasios Zetos,Steaua Bucuresti,206953,9,4.22,2.56,0.67,0.44,0,0.56,2.11,26.3,0.78,1.11,70.0
+4880651,Luca Nastrut,CSM CSU Raiffeisen Oradea,21665,7,4.14,0.71,0.57,0.29,0,0.14,1.43,10.0,2.29,2.71,84.2
+4708851,Aurelian Gavriloaia,CSU Sibiu,21663,5,4.0,2.0,0.4,0.6,0,0,0.4,0.0,0.4,1.2,33.3
+115842,Bogdan Tibirna,SCM Universitatea Craiova,21670,6,4.0,1.5,0.83,0,0.17,0.67,1.17,57.1,0.67,1.0,66.7
+6328865,David Adrian Fintina,CSU Sibiu,21663,9,3.78,0.67,0.44,0.44,0,1.0,1.56,64.3,0.33,0.44,75.0
+7095145,Ismael Adnan Noah Plet,CSU Sibiu,21663,6,3.67,2.5,0.5,0.5,0,0,0.17,0.0,1.0,1.83,54.5
 118784,Tudor Gheorghe,CS Rapid Bucuresti,21850,8,3.5,1.0,3.75,0.5,0.13,1.0,3.0,33.3,0.5,0.75,66.7
-6130809,Stefan Gabriel Gribinic,CSM Corona Brasov,4760110,7,3.43,1.57,0.71,0.29,0.14,0.29,0.57,50.9,0.29,0.29,100.0
-1697623,George Blaj Voinescu,CSM CSU Raiffeisen Oradea,21665,8,3.38,1.38,0.13,0.13,,0.63,1.38,45.7,0.5,0.5,100.0
-4711381,Robin Williams Mandisodza,CS Dinamo Bucuresti,21842,6,3.33,1.0,0.67,0.17,,1.0,1.67,59.9,,,
-5839317,Robert Schipor,CS SCM Politehnica Timisoara,4680977,9,3.22,1.67,0.67,0.56,,0.67,2.67,25.1,0.56,0.56,100.0
-116399,Szabolcs Santa,CSM Targu Mures,4681001,7,3.14,2.86,0.14,0.43,0.71,,,,1.14,1.86,61.3
-1700263,Tudor Fometescu,CSM CSU Raiffeisen Oradea,21665,8,3.13,1.38,0.5,0.88,0.13,0.38,2.13,17.8,0.5,0.5,100.0
-1698253,Tudor George Girbea,CSO Voluntari,4658613,9,3.11,1.33,1.0,0.44,0.11,0.44,1.0,44.0,0.22,0.22,100.0
-6393641,Andrei Cristian Muresan,SCM Universitatea Craiova,21670,7,3.0,2.57,0.43,0.29,,0.14,1.14,12.3,0.57,1.0,57.0
-4943499,George Cristian Cotoara,CSM Petrolul BBA Ploiesti,4627917,9,3.0,1.89,0.44,0.11,0.56,,,,0.78,0.89,87.6
-1696403,Edward Petrescu,CSO Voluntari,4658613,5,2.6,1.2,0.2,0.4,,0.2,0.4,50.0,0.8,1.2,66.7
-4997309,Dragos Lucian Axinte,CSM Galati,4705489,7,2.57,0.71,1.0,0.57,,0.57,2.0,28.5,0.29,0.29,100.0
-5405993,Mihnea Ioan Vlaicu Popa,CSM Corona Brasov,4760110,9,2.56,1.22,2.11,0.89,,0.22,2.44,9.0,0.78,1.22,63.9
-118739,Bogdan Stefan Popa,FC Arges Pitesti,21677,9,2.33,2.11,0.33,0.22,0.44,0.33,1.89,17.5,,0.44,
-116502,Andrei Petica,CSU Sibiu,21663,8,2.13,0.88,0.25,0.13,0.25,0.63,1.75,36.0,,,
-4960085,Laszlo Polyak,CSO Voluntari,4658613,9,2.11,0.33,0.44,0.11,,0.56,1.78,31.5,,0.44,
-6543915,Octavian Ion,CSM Petrolul BBA Ploiesti,4627917,5,2.0,1.0,,,,,0.4,,0.4,0.8,50.0
-4880625,Anton Grigorie Rotaru,CS Valcea 1924 Ramnicu Valcea,4760111,6,2.0,1.17,0.5,0.67,,0.33,0.83,39.8,0.33,0.5,66.0
+6130809,Stefan Gabriel Gribinic,CSM Corona Brasov,4760110,7,3.43,1.57,0.71,0.29,0.14,0.29,0.57,50.0,0.29,0.29,100.0
+1697623,George Blaj Voinescu,CSM CSU Raiffeisen Oradea,21665,8,3.38,1.38,0.13,0.13,0,0.63,1.38,45.5,0.5,0.5,100.0
+4711381,Robin Williams Mandisodza,CS Dinamo Bucuresti,21842,6,3.33,1.0,0.67,0.17,0,1.0,1.67,60.0,0,0,
+5839317,Robert Schipor,CS SCM Politehnica Timisoara,4680977,9,3.22,1.67,0.67,0.56,0,0.67,2.67,25.0,0.56,0.56,100.0
+116399,Szabolcs Santa,CSM Targu Mures,4681001,7,3.14,2.86,0.14,0.43,0.71,0,0,,1.14,1.86,61.5
+1700263,Tudor Fometescu,CSM CSU Raiffeisen Oradea,21665,8,3.13,1.38,0.5,0.88,0.13,0.38,2.13,17.6,0.5,0.5,100.0
+1698253,Tudor George Girbea,CSO Voluntari,4658613,9,3.11,1.33,1.0,0.44,0.11,0.44,1.0,44.4,0.22,0.22,100.0
+6393641,Andrei Cristian Muresan,SCM Universitatea Craiova,21670,7,3.0,2.57,0.43,0.29,0,0.14,1.14,12.5,0.57,1.0,57.1
+4943499,George Cristian Cotoara,CSM Petrolul BBA Ploiesti,4627917,9,3.0,1.89,0.44,0.11,0.56,0,0,,0.78,0.89,87.5
+1696403,Edward Petrescu,CSO Voluntari,4658613,5,2.6,1.2,0.2,0.4,0,0.2,0.4,50.0,0.8,1.2,66.7
+4997309,Dragos Lucian Axinte,CSM Galati,4705489,7,2.57,0.71,1.0,0.57,0,0.57,2.0,28.6,0.29,0.29,100.0
+5405993,Mihnea Ioan Vlaicu Popa,CSM Corona Brasov,4760110,9,2.56,1.22,2.11,0.89,0,0.22,2.44,9.1,0.78,1.22,63.6
+118739,Bogdan Stefan Popa,FC Arges Pitesti,21677,9,2.33,2.11,0.33,0.22,0.44,0.33,1.89,17.6,0,0.44,0.0
+116502,Andrei Petica,CSU Sibiu,21663,8,2.13,0.88,0.25,0.13,0.25,0.63,1.75,35.7,0,0,
+4960085,Laszlo Polyak,CSO Voluntari,4658613,9,2.11,0.33,0.44,0.11,0,0.56,1.78,31.2,0,0.44,0.0
+6543915,Octavian Ion,CSM Petrolul BBA Ploiesti,4627917,5,2.0,1.0,0,0,0,0,0.4,0.0,0.4,0.8,50.0
+4880625,Anton Grigorie Rotaru,CS Valcea 1924 Ramnicu Valcea,4760111,6,2.0,1.17,0.5,0.67,0,0.33,0.83,40.0,0.33,0.5,66.7
 6412693,Georgian Rares Mihalache,CSM Petrolul BBA Ploiesti,4627917,9,2.0,1.11,0.44,0.33,0.11,0.11,0.44,25.0,0.33,0.33,100.0
-117304,Marius Mihai Ciotlaus,FC Arges Pitesti,21677,8,1.75,2.0,0.38,0.5,,0.13,0.13,100.0,0.38,1.25,30.4
-4880659,Raul Nicolae Muresan,CSM Galati,4705489,7,1.71,0.71,0.43,,0.14,0.29,1.29,22.5,0.29,0.57,50.9
-6130801,Luca Andrei Colceag,CS Rapid Bucuresti,21850,9,1.67,2.56,0.33,0.78,0.44,0.33,1.0,33.0,,0.33,
-6544893,Andrei Sebastian Ciulin,CSM Petrolul BBA Ploiesti,4627917,5,1.6,1.4,1.2,,,,0.4,,0.4,0.4,100.0
-117539,Mario Adrian Lazar,CSM Corona Brasov,4760110,8,1.5,2.25,0.25,0.13,,,,,0.25,0.25,100.0
-5408707,Daniel Matei Nicolae Toma,SCM Universitatea Craiova,21670,7,1.43,1.43,0.57,0.29,,0.29,1.29,22.5,,,
-116022,Rolland Torok,CSM CSU Raiffeisen Oradea,21665,5,1.4,1.4,0.4,,,,0.8,,0.2,0.4,50.0
-6328983,Luca Ioan Ciurea,CSU Sibiu,21663,5,1.4,0.4,0.4,,,0.2,1.0,20.0,,,
-6414423,Serban Andrei Horga,CS SCM Politehnica Timisoara,4680977,6,1.33,0.5,0.33,1.0,,,,,,,
-6543909,Rares Movileanu,CSM Petrolul BBA Ploiesti,4627917,5,1.2,1.6,0.8,0.4,0.2,0.4,1.2,33.3,,,
-1700003,George Alexandru Vlad,CS SCM Politehnica Timisoara,4680977,5,1.0,0.4,0.2,,,,0.6,,1.0,1.2,83.3
-6044081,George Robert Trif,SCM Universitatea Craiova,21670,4,0.75,0.25,0.25,0.25,,0.25,0.25,100.0,,,
-5525677,Robert David Stan,CS SCM Politehnica Timisoara,4680977,6,0.5,0.83,,,0.17,,,,0.17,0.33,51.5
-116028,Laszlo Emil Lazar,CS SCM Politehnica Timisoara,4680977,5,0.2,1.2,,,,,,,0.2,0.4,50.0
-5689803,Paul Adrian Popescu,Steaua Bucuresti,206953,7,0.14,0.14,0.14,,,,,,0.14,0.29,48.3
+117304,Marius Mihai Ciotlaus,FC Arges Pitesti,21677,8,1.75,2.0,0.38,0.5,0,0.13,0.13,100.0,0.38,1.25,30.0
+4880659,Raul Nicolae Muresan,CSM Galati,4705489,7,1.71,0.71,0.43,0,0.14,0.29,1.29,22.2,0.29,0.57,50.0
+6130801,Luca Andrei Colceag,CS Rapid Bucuresti,21850,9,1.67,2.56,0.33,0.78,0.44,0.33,1.0,33.3,0,0.33,0.0
+6544893,Andrei Sebastian Ciulin,CSM Petrolul BBA Ploiesti,4627917,5,1.6,1.4,1.2,0,0,0,0.4,0.0,0.4,0.4,100.0
+117539,Mario Adrian Lazar,CSM Corona Brasov,4760110,8,1.5,2.25,0.25,0.13,0,0,0,,0.25,0.25,100.0
+5408707,Daniel Matei Nicolae Toma,SCM Universitatea Craiova,21670,7,1.43,1.43,0.57,0.29,0,0.29,1.29,22.2,0,0,
+116022,Rolland Torok,CSM CSU Raiffeisen Oradea,21665,5,1.4,1.4,0.4,0,0,0,0.8,0.0,0.2,0.4,50.0
+6328983,Luca Ioan Ciurea,CSU Sibiu,21663,5,1.4,0.4,0.4,0,0,0.2,1.0,20.0,0,0,
+6414423,Serban Andrei Horga,CS SCM Politehnica Timisoara,4680977,6,1.33,0.5,0.33,1.0,0,0,0,,0,0,
+6543909,Rares Movileanu,CSM Petrolul BBA Ploiesti,4627917,5,1.2,1.6,0.8,0.4,0.2,0.4,1.2,33.3,0,0,
+1700003,George Alexandru Vlad,CS SCM Politehnica Timisoara,4680977,5,1.0,0.4,0.2,0,0,0,0.6,0.0,1.0,1.2,83.3
+6044081,George Robert Trif,SCM Universitatea Craiova,21670,4,0.75,0.25,0.25,0.25,0,0.25,0.25,100.0,0,0,
+5525677,Robert David Stan,CS SCM Politehnica Timisoara,4680977,6,0.5,0.83,0,0,0.17,0,0,,0.17,0.33,50.0
+116028,Laszlo Emil Lazar,CS SCM Politehnica Timisoara,4680977,5,0.2,1.2,0,0,0,0,0,,0.2,0.4,50.0
+5689803,Paul Adrian Popescu,Steaua Bucuresti,206953,7,0.14,0.14,0.14,0,0,0,0,,0.14,0.29,50.0
