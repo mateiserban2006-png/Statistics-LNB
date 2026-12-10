@@ -1,6 +1,6 @@
 # Statistics-LNB
 
-Scraper in Python pentru Liga Nationala de Baschet Masculin (LNBM). Descarca clasamentul echipelor si statisticile jucatorilor, le salveaza in JSON si CSV si le afiseaza intr-un dashboard web
+Scraper in Python pentru Liga Nationala de Baschet Masculin (LNBM). Descarca clasamentul echipelor si statisticile jucatorilor, le salveaza in JSON si CSV si le afiseaza intr-un dashboard web.
 
 Proiect pentru cursul Python 101, realizat de Cotet Daniel Mihai si Serban Matei
 
